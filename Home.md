@@ -1,5 +1,4 @@
-1. [Kurssin etusivu](https://github.com/haagahelia/swd4tn032-TH_JJ/)
-1. [Wikin etusivu](/haagahelia/swd4tn032-TH_JJ/wiki)
+1. [Wikin etusivu](Home)
 1. [Ohjelmoinnin aloitus](Ohjelmoinnin-aloitus)
 1. [Totuusarvot ja ehtolauseet](Totuusarvot-ja-ehtolauseet)
 1. [Toistorakenteet](Toistorakenteet)
