@@ -482,4 +482,4 @@ Tutustu interaktiiviseen esimerkkiin arvojen muuttumisesta ja muuttumattomuudest
 
 ---
 
-Tämä muunneltu tiivistelmä perustuu Helsingin yliopiston Agile Education Research -tutkimusryhmän [MOOC-ohjelmointikurssin materiaaliin](https://materiaalit.github.io/ohjelmointi-18/part2/). Lisenssi: Creative Commons BY-NC-SA.
+Tämä muunneltu tiivistelmä perustuu Helsingin yliopiston Agile Education Research -tutkimusryhmän [MOOC-ohjelmointikurssin materiaaliin](https://materiaalit.github.io/ohjelmointi-18/part2/). Lisenssi: [Creative Commons BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/).

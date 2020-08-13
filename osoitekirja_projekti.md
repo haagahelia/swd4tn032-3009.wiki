@@ -21,7 +21,7 @@ https://github.com/haagahelia/swd4tn032-TH_JJ/tree/master/src/viikko5/oliot/addr
 * (load)
 * (save)
 
-## Lisäominaisuudet 2.3.2020
+## Lisäominaisuudet
 
 * Osoitekirjan muodostaminen *järkeväksi* merkkijonoksi
 * Osoitekirjan tulostaminen nimien mukaisessa aakkosjärjestyksessä
