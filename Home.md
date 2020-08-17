@@ -11,3 +11,4 @@
 1. [Olioiden vertailu](Olioiden-vertailu)
 1. [Poikkeukset](Poikkeukset)
 1. [Tiedostot](Tiedostot)
+1. [Vinkkejä Eclipsen käyttöön](Eclipse)
