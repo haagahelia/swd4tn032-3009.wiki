@@ -198,20 +198,24 @@ Car [year=1997, make=Ford, model=E350]
 Car [year=2000, make=Mercury, model=Cougar]
 ```
 
-## MerkistÃ◦t (merkistöt)
+# MerkistÃ◦t (merkistöt)
 
-Eri kielialueilla on perinteisesti ollut tarve hyvin erilaisille kirjainmerkeille. Siksi niissä on kehitetty erilaisia merkistöjä, joissa tietyllä bittijonolla on keskenään eri merkitykset. Suosittelen vahvasti käyttämään tiedostojen tallentamisessa UTF-8 -nimistä merkistöä, joka sisältää merkittävän osan maailmalla käytetyistä merkeistä, kuten 請 ja ✌️. UTF-8:n suosio on noussut erittäin voimakkaasti ja myös tämä tiedosto on kirjoitettu UTF-8:lla:
+Eri kielialueilla on perinteisesti ollut tarve hyvin erilaisille kirjainmerkeille. Siksi niissä on kehitetty erilaisia merkistöjä, joissa tietyllä bittijonolla on keskenään eri merkitys. Oletkin varmasti törmännyt erilaisissa asiayhteyksissä kummallisiin erikoismerkkeihin sanoissa, joissa kuuluisi olla ääkkösiä.
+
+Nykypäivänä suositellaan käytettäväksi UTF-8 -nimistä merkistöä, joka sisältää merkittävän osan maailmalla käytetyistä merkeistä, kuten 請 ja ✌️. UTF-8:n suosio on noussut erittäin voimakkaasti ja myös tämä tiedosto on kirjoitettu UTF-8:lla.
 
 ![Share of web pages with different character encoding](https://upload.wikimedia.org/wikipedia/commons/c/c4/Utf8webgrowth.svg)
 
-*By Chris55 - Own work, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=51421096*
+By Chris55 - Own work, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=51421096
 
 Jotta ohjelmasi toimisi luotettavasti eri suoritusympäristöissä, kannattaa aina tiedostoja luettaessa ja kirjoitettaessa määritellä käytettävä merkistökoodaus:
 
 ```java
 // Lukeminen:
-Files.readAllLines(tiedostonPolku, StandardCharsets.UTF_8);
+List<String> rivit = Files.readAllLines(tiedostonPolku, StandardCharsets.UTF_8);
+```
 
+```java
 // Kirjoittaminen:
 Files.write(tiedostonPolku, rivit, StandardCharsets.UTF_8);
 ```
