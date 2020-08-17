@@ -3,17 +3,17 @@
 Java-ohjelmat koostuvat aina luokista (class). Tyypillisesti kukin luokka tallennetaan samannimiseen .java-päätteiseen tiedostoon. Tiedoston sisällä ohjelmakoodi alkaa ja päättyy luokan määrittelyyn:
 
 ```java
+// Tiedosto HelloWorld.java
 public class HelloWorld {
 
 }
 ```
-*Tiedosto HelloWorld.java*
-
 
 Ohjelman varsinaiset käskyt kirjoitetaan niin sanottuihin metodeihin, jotka ovat hyvin samankaltaisia kuin monissa kielissä käytettävät funktiot. Metodit koostuvat käskyistä, jotka kirjoitetaan omille riveilleen ja rivit päätetään puolipisteellä.
   
 
 ```java
+// Tiedosto HelloWorld.java
 public class HelloWorld {
 
     // Kaikki metodit kirjoitetaan luokkien sisään
@@ -25,7 +25,6 @@ public class HelloWorld {
     }
 }
 ```
-*Tiedosto HelloWorld.java*
 
 
 Javassa `main`-metodilla on erityinen rooli: ohjelman suoritus alkaa main-metodista. Tätä koodia suoritettaessa ohjelma käynnistyy siis main-metodista ja ruudulle tulostuu teksti `Hello world!`.
