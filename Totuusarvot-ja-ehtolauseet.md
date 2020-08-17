@@ -1,70 +1,46 @@
-Katso myös: [Ehtolauseet ja vaihtoehtoinen toiminta, Ohjelmoinnin MOOC 2020](https://ohjelmointi-20.mooc.fi/osa-1/6-ehtolauseet) ja [monimuotokurssin materiaali *Valintarakenne.pdf*](https://haagahelia.sharepoint.com/:b:/r/teams/Ohjelmointi1/Class%20Materials/monimuoto/Valintarakenne.pdf?csf=1&e=OiHQei).
+Katso myös: [Ehtolauseet ja vaihtoehtoinen toiminta, Ohjelmoinnin MOOC 2020](https://ohjelmointi-20.mooc.fi/osa-1/6-ehtolauseet).
 
-Jatkossa kurssin GitHub-etusivun aikataulussa on linkit monimuotokurssin PDF-kalvosettiin!
-
-
-## Kertausta
-
-Mistä johtuu, että alla oleva luku näyttää olevan esitetty tarpeettoman suurella tarkkuudella?
-
-![Pyöristysvirhe](https://github.com/haagahelia/swd4tn032-TH_JJ/raw/master/muistiinpanot/assets/pyoristysvirhe.png)
-
-Laskutoimitukset liukuluvuilla ovat erittäin nopeita. Tietokoneet käsittelevät mm. pelien grafiikkaa ja muuta matematiikkaa liukuluvuilla. Esim. Javascript ei muuta käytäkään. Liukulukujen toteutuksesta johtuen niillä laskettaessa esiintyy kuitenkin usein pieniä tarkkuusvirheitä, minkä vuoksi niitä ei tule käyttää täydellistä tarkkuutta vaativissa tarkoituksissa.
-
-Kokeile suorittaa seuraava yhteenlasku. Minkä tuloksen saat?
-
-```java
-System.out.println(0.1 + 0.2); // tulostaa 0.30000000000000004
-```
-
-Liukulukujen laskuvirhe ei niinkään liity Javaan, vaan yleisesti siihen, miten liukuluvut esitetään tietokoneen muistissa. Kaikkia lukuja ei vain ole mahdollista esittää rajatulla määrällä desimaaleja. Vastaavasti kymmenjärjestelmässä ei voida tarkasti esittää lukua `1/3`.
 
 # Boolean-arvot (totuusarvot)
 
-Javassa on kaksi totuusarvoa:
+Javassa on kaksi totuusarvoa: `true` ja `false`:
 
 ```java
 boolean tosi = true;
 boolean epatosi = false;
 ```
 
-Boolean-tyyppisiä arvoja ja boolean-muuttujia voidaan monella tapaa käyttää kuten numeroita ja merkkijonoja:
+Totuusarvot ovat tyypiltään `boolean`. Boolean-tyyppisiä arvoja voidaan monella tapaa käyttää kuten numeroita ja merkkijonoja. Niitä voidaan esimerkiksi tulostaa ja asettaa muuttujiin:
 
 ```java
 System.out.println(true);
 System.out.println(false);
 
-boolean totuusarvo = true;
-System.out.println(totuusarvo);
+boolean totuusmuuttuja = true;
+System.out.println(totuusmuuttuja);
 ```
 
-Boolean arvojen kääntäminen (negaatio):
+Boolean arvojen kääntäminen, eli negaatio, tapahtuu `!`-operaattorin avulla:
 
 ```java
 boolean yes = true;
-boolean no = !yes; // --> false
+boolean no = !yes; // saa arvoksi false
 ```
 
 ## Arvojen vertailu ja loogiset operaatiot
 
-Kun vertailemme Javassa eri arvoja, saamme vertailun tuloksiksi totuusarvoja:
+Kun vertailemme Javassa eri arvoja, saamme vertailun tuloksiksi aina totuusarvoja:
 
 ```java
-System.out.println(10 > 5);
-System.out.println(100 < 3);
+System.out.println(10 > 5);  // true
+System.out.println(100 < 3); // false
 ```
 
-Edellä esitetyt koodirivit tulostavat ruudulle seuraavat tulokset: 
-
-```
-true
-false
-```
-
-Tulostamisen lisäksi vertailuoperaatioiden arvoja voidaan käyttää kuten muitakin arvoja Javassa. Voimme siis esimerkiksi sijoittaa niitä muuttujiin:
+Vertailujen tuloksena muodostuvia totuusarvoja voidaan myöhemmin hyödyntää esimerkiksi vaihtoehtologiikan toteuttamisessa:
 
 ```java
-int numero = lukija.nextInt(); // oletetaan että lukija on Scanner-olio
+// oletetaan että lukija on Scanner-olio
+int numero = lukija.nextInt(); 
 
 boolean yliKolme = numero > 3;
 boolean alleSata = numero < 100;
@@ -72,6 +48,7 @@ boolean alleSata = numero < 100;
 
 
 ## Vertailuoperaattorit
+
 Javassa löytyy arvojen vertailuun seuraavat operaattorit:
 
 Operaattori | Selitys
@@ -86,7 +63,7 @@ Operaattori | Selitys
 \|\|        | tai
 !           | negaatio <br />`!false == true`<br /> `!true == false`
 
-https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html
+Lähde: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html
 
 
 Kaikki seuraavan esimerkin muuttujat saavat arvoikseen `true`, eli vertailujen tulokset ovat tosia:
@@ -138,7 +115,7 @@ Tarkastettava ehto kirjoitetaan `if`-avainsanan jälkeen sulkujen sisään: `if 
 
 ```java
 if (ehto) {
-    // suoritettava koodi
+    // ehdollisesti suoritettava koodi
 }
 // jos ehto on epätosi, siirtyy suoritus suoraan tänne
 ```
@@ -181,7 +158,7 @@ Tämä on kuitenkin turhaa, koska `ehto == true` saa aina arvokseen saman arvon 
 if (ehto) { }
 ```
 
-## Loogisten operaattorien käyttäminen
+## Ehtorakenteet (ja)
 
 Ehtolauseessa voidaan evaluoida myös monimutkaisempia lausekkeita, joissa tehdään useita eri vertailuja:
 
@@ -190,13 +167,16 @@ int kello = 16;
 
 if (kello >= 10 && kello < 18) {
     // tähän lohkoon kirjoitettu koodi suoritetaan vain,
-    // jos kello-muuttujan arvo on suurempi tai 
-    // yhtä suuri kuin 10 JA samalla alle 18
+    // jos molemmat &&-operaation ympärillä olevat ehdot toteutuvat
     System.out.println("Hyvää päivää!");
 }
 ```
 
-Edellä oleva ehto toteutuu vain, jos arvo on samaan aikaan sekä `>= 10` että `< 18`. Kellonajoista yön voidaan ajatella olevan sekä ensimmäinen että viimeinen vuorokaudenaika, eli yön selvittämisessä riittää että arvo on joko `>= 22` tai `< 7`.
+Edellä oleva ehto toteutuu vain, jos arvo on samaan aikaan sekä `>= 10` että `< 18`. 
+
+## Ehtorakenteet (tai)
+
+Vuorokaudenajoista yö asettuu sekä järjestysnumeroltaan pienille että suurille tunneille:
 
 ```java
 int kello = 16;
@@ -214,13 +194,25 @@ Erilaisia ehtoja voidaan kirjoittaa myös erillisiksi lausekkeiksi, joiden tulos
 // vertailu suoritetaan ensin ja sen tulos (true tai false) asetetaan muuttujaan
 boolean onPaiva = (kello >= 10 && kello < 18);
 boolean onYo = (kello >= 22 || kello < 7);
+
+// sama kuin aikaisemmin, mutta muuttujan avulla:
+if (onPaiva) {
+    System.out.println("Hyvää päivää!");
+}
+
+// sama kuin aikaisemmin, mutta muuttujan avulla:
+if (onYo) {
+    System.out.println("Hyvää yötä!");
+}
 ```
 
 ## Oikean kellonajan käyttäminen
 
-Kellonajan "kovakoodaaminen", kuten yllä, ei tietenkään ole toiminnallisesti järkevää. Oikeaa kellonaikaa voidaan käyttää esimerkiksi seuraavalla tavalla Javan `LocalTime`-luokan avulla (luokan alkuun "`import java.time.LocalTime;`"):
+Kellonajan "kovakoodaaminen" tai kysyminen käyttäjältä ei vastaa todellisen ohjelman toimintalogiikkaa. Oikeaa kellonaikaa voidaan käyttää esimerkiksi seuraavalla tavalla Javan `LocalTime`-luokan avulla. 
 
 ```java
+// lisää import java.time.LocalTime; -rivi luokan alkuun
+
 // luodaan olio ja asetetaan se uuteen muuttujaan:
 LocalTime nykyhetki = LocalTime.now();
 
@@ -251,11 +243,11 @@ if (kello >= 10 && kello < 18) {
 }
 ```
 
-Else-avainsana koodilohkoineen kirjoitetaan heti if-lohkon jälkeen.
+`else`-avainsana koodilohkoineen kirjoitetaan aina heti `if`-lohkon jälkeen.
 
 ## if / else if / else
 
-`else if`-lohkossa oleva koodi suoritetaan, jos edeltävien ehtolauseiden ehdot eivät ole toteutuneet ja sen ehto toteutuu:
+`else if`-lohkossa oleva koodi suoritetaan, jos edeltävien ehtolauseiden ehdot eivät ole toteutuneet ja tämän ehtorakenteen ehto toteutuu:
 
 ```java
 int kello = 16;
@@ -272,7 +264,9 @@ if (kello >= 22) { // Tämä tarkastus tehdään ensin
 
 `if-else if-else` -ketjun ehtojen tarkastaminen päättyy aina ensimmäiseen `true`-arvon saaneeseen vertailuun.
 
+
 ## Koodaustehtävä (ks. Viope)
+
 Kirjoita luokka `Tervehdys` ja siihen `main`-metodi, joka tulostaa kellonajasta riippuen erilaisen tervehdyksen.
 
 Aikaväli    | Tervehdys
@@ -281,6 +275,7 @@ Aikaväli    | Tervehdys
 10:00-16:59 | Hyvää päivää!
 17:00-21:59 | Hyvää iltaa!
 22:00-6:59  | Hyvää yötä!
+
 
 ## Sisäkkäiset ehtorakenteet
 
@@ -312,7 +307,7 @@ public class JunalippujenHinta {
 
         if (vastaus == 1) {
             System.out.println("Kuukausilippu maksaa " + kuukausilipunHinta + " €");
-        } else {
+        } else if (vastaus == 2) {
             System.out.println("Kuinka monta kertalippua käytät kuukaudessa?");
             int kertalippuja = lukija.nextInt();
             int kokonaishinta = kertalippuja * kertalipunHinta;
@@ -323,6 +318,8 @@ public class JunalippujenHinta {
                 int saasto = kuukausilipunHinta - kokonaishinta;
                 System.out.println("Säästät " + saasto + " € verrattuna kuukausilippuun");
             }
+        } else {
+            System.out.println("Virheellinen valinta");
         }
 
         lukija.close();
@@ -330,34 +327,48 @@ public class JunalippujenHinta {
 }
 ```
 
-# Kolme eri tapaa vertailla: `!=`, `!` (negaatio) ja `== false`
+# Eri tapoja vertailla: `==`, `!=`, `!` (negaatio) ja `== false`
+
+Tulet ohjelmakoodia lukiessasi ja kirjoittaessasi törmäämään erilaisiin tapoihin toteuttaa samat loogiset ehdot. Tutustu esimerkiksi seuraaviin vertailuihin, joiden avulla selvitetään, onko tietty lento Finnairin lento:
 
 ```java
-public class Merkkijonokertaus {
+public class FinnairinLento {
 
     public static void main(String[] args) {
-        String lento = "zz105";
+        String lento = "AY1019";
 
-        boolean finnairinLento = lento.startsWith("ay");
-        // Kolme eri tapaa tarkastaa sama ehto:
+        // lennot, jotka alkavat "AY", ovat Finnairin
+        boolean finnairinLento = lento.startsWith("AY");
 
+        // Seuraavat kaksi ehtoa ovat loogisesti samat:
+        if (finnairinLento == true) {
+            System.out.println("On Finnairin lento!");
+        }
+
+        if (finnairinLento) {
+            System.out.println("On Finnairin lento!");
+        }
+
+        // Seuraavat kolme ehtoa ovat loogisesti samat:
         if (finnairinLento == false) {
-            System.out.println("Ei ole finnairin lento");
+            System.out.println("Ei ole Finnairin lento");
         }
 
         if (finnairinLento != true) {
-            System.out.println("Ei ole finnairin lento");
+            System.out.println("Ei ole Finnairin lento");
         }
 
-        // negaatio: muutta true-arvon falseksi ja toisin päin
         if (!finnairinLento) {
-            System.out.println("Ei ole finnairin lento");
+            System.out.println("Ei ole Finnairin lento");
         }
     }
 }
 ```
 
 # Syventävää osaamista: switch/case -rakenne 💪
+
+Edellä esitettyjen `if`-rakenteiden lisäksi on olemassa myös toinen vaihtoehto, `switch`, johon sinun kannattaa tutustua itsenäisesti esimerkiksi osoitteessa https://www.educative.io/edpresso/how-to-use-switch-case-statement-in-java.
+
 ```java
 /** By Educative, Inc 
  * https://www.educative.io/edpresso/how-to-use-switch-case-statement-in-java
@@ -385,8 +396,6 @@ class HelloWorld {
     }
 }
 ```
-
-Tutustu `switch-case`-rakenteeseen itsenäisesti esimerkiksi osoitteessa https://www.educative.io/edpresso/how-to-use-switch-case-statement-in-java.
 
 ---
 
