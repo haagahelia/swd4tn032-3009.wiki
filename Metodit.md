@@ -1,4 +1,4 @@
-Tämä muunneltu tiivistelmä perustuu Helsingin yliopiston Agile Education Research -tutkimusryhmän [MOOC-ohjelmointikurssin materiaaliin](https://materiaalit.github.io/ohjelmointi-18/part2/). Lisenssi: Creative Commons BY-NC-SA.
+Tämä dokumentti on tiivistelmä Helsingin yliopiston Agile Education Research -tutkimusryhmän [MOOC-ohjelmointikurssin materiaalista](https://materiaalit.github.io/ohjelmointi-18/part2/). Tiivistelmä sisältää runsaasti suoria lainauksia. Lisenssi: Creative Commons BY-NC-SA.
 
 --- 
 
@@ -151,12 +151,12 @@ public class KoodinPilkkominenOsiinVoidMetodeilla {
 Metodimäärittelyn ensimmäisellä rivillä on metodin nimi. Nimen vasemmalla puolella tässä vaiheessa määreet `public static void`:
 
 ```java
-public static void sayHello() {
-    System.out.println("Hello!");
+public static void tervehdi() {
+    System.out.println("Terveiset metodista!");
 }
 ```
 
-Metodin nimen sisältävän rivin alla on aaltosulkeilla `{  }` erotettu koodilohko, jonka sisälle kirjoitetaan metodin koodi, eli ne komennot, jotka metodia kutsuttaessa suoritetaan.
+Metodin nimen sisältävän rivin alla on aaltosulkeilla `{  }` erotettu koodilohko, jonka sisälle kirjoitetaan metodin koodi, eli ne komennot, jotka metodia kutsuttaessa suoritetaan. Metodin nimen voit itse valita, kunhan se noudattaa Javan nimeämissääntöjä.
 
 ## Metodien kutsuminen
 
@@ -482,4 +482,4 @@ Tutustu interaktiiviseen esimerkkiin arvojen muuttumisesta ja muuttumattomuudest
 
 ---
 
-Tämä muunneltu tiivistelmä perustuu Helsingin yliopiston Agile Education Research -tutkimusryhmän [MOOC-ohjelmointikurssin materiaaliin](https://materiaalit.github.io/ohjelmointi-18/part2/). Lisenssi: [Creative Commons BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Tämä dokumentti on tiivistelmä Helsingin yliopiston Agile Education Research -tutkimusryhmän [MOOC-ohjelmointikurssin materiaalista](https://materiaalit.github.io/ohjelmointi-18/part2/). Tiivistelmä sisältää runsaasti suoria lainauksia. Lisenssi: Creative Commons BY-NC-SA.
