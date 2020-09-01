@@ -2,7 +2,7 @@
 1. [Ohjelmoinnin aloitus](Ohjelmoinnin-aloitus)
 1. [Totuusarvot ja ehtolauseet](Totuusarvot-ja-ehtolauseet)
 1. [Toistorakenteet](Toistorakenteet)
-1. [Muuttujien roolit ja merkkijonot](Muuttujien-roolit-ja-merkkijonot)
+1. [Merkkijonot](Merkkijonot)
 1. [Listat](Listat)
 1. [Taulukot (arrays)](Taulukot-(arrays))
 1. [Metodit](Metodit)
@@ -12,3 +12,4 @@
 1. [Poikkeukset](Poikkeukset)
 1. [Tiedostot](Tiedostot)
 1. [Vinkkejä Eclipsen käyttöön](Eclipse)
+1. [Extra: Muuttujien-roolit](Muuttujien-roolit)

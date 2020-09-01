@@ -1,54 +1,3 @@
-# Muuttujien roolit
-
-Ohjelmointi on usein ongelmanratkaisua, jossa tarvitsemme syntaksin osaamisen lisäksi taitoa nähdä ongelmia eri näkökulmista ja muotoilla ongelmia eri tavoilla. 
-
-Kun ymmärrämme miten muuttujat toimivat ja miten niitä käytetään, pystymme soveltamaan muuttujia erilaisissa käyttötarkoituksissa ratkaisemaan erilaisia ongelmia. [Jorma Sajaniemi](http://www.cs.joensuu.fi/~saja/var_roles/stud_vers/stud_Java_fin.html) on kehittänyt muuttujille oivallisen [luokittelun](http://www.cs.joensuu.fi/~saja/var_roles/stud_vers/stud_Java_fin.html), jonka avulla pystymme hahmottamaan erilaisia toistuvia rooleja, jotka muuttujilla on eri tyyppisten ongelmien ratkaisemisessa. 
-
-Tietokoneen näkökulmasta muuttuja on vain muuttuja, mutta ohjelmoijan näkökulmasta eri muuttujilla on erilaisia käyttötarkoituksia, kuten:
-
-* askeltaja (`i`)
-* yksisuuntainen lippu (`jatka`)
-* tuoreimman säilyttäjä (`sademaara`)
-* sopivimman säilyttäjä (`max`, `min`)
-* kokooja (`summa`)
-* kiintoarvo (`PI`, `lukija`, `desimaalit`)
-
-Lue lisää näistä rooleista osoitteessa roolit: http://www.cs.joensuu.fi/~saja/var_roles/stud_vers/stud_Java_fin.html
-
-## Alkuluku-esimerkki muuttujien roolien kera
-
-Tässä esimerkkikoodissa hyödynnetään kiintoarvoa, yksisuuntaista lippua ja askeltajaa ja selvitetään, onko tietty luku alkuluku, eli onko se jaettavissa jollain muulla positiivisella kokonaisluvulla kuin yhdellä ja itsellään:
-
-```java
-public class Alkuluku {
-
-    public static void main(String[] args) {
-        // kiintoarvo, tätä ei muuteta!
-        int luku = 93;
-
-        // "yksisuuntainen lippu"
-        boolean onAlkuluku = true;
-
-        // askeltaja: 2, 3, 4, 5, 6, ...., luku - 1
-        for (int jakaja = 2; jakaja < luku; jakaja++) {
-            // jos jako menee tasan, ei ole alkuluku
-            if (luku % jakaja == 0) {
-                onAlkuluku = false; // asetetaan lippu epätodeksi
-            }
-        }
-
-
-        // jos lopussa lippu on "tosi", ei löytynyt yhtään lukua, jolla jako menisi tasan
-        if (onAlkuluku) {
-            System.out.println("Luku " + luku + " on alkuluku");
-        } else {
-            System.out.println("Luku " + luku + " ei ole alkuluku");
-        }
-    }
-}
-```
-
-
 # Merkkijonot
 
 Kuten olemme aiemmin todenneet, merkkijonot ovat tyyppiä `String`. String on **luokka** ja yksittäiset merkkijonot ovat **olioita**. Merkkijonot luodaan muista olioista poiketen ilman `new`-avainsanaa, kirjoittamalla merkkijonon sisältö suoraan lainausmerkkeihin: `"esimerkki"`.
@@ -238,14 +187,14 @@ char merkki = kirja.charAt(3);
 System.out.println("Neljäs merkki: " + merkki);
 System.out.println("Eka merkki: " + kirja.charAt(0));
 ```
-
-Tämä esimerkki on lainattu Helsingin yliopiston Agile Education Research -tutkimusryhmän ohjelmointikurssilta ja se on lisensoitu Creative Commons BY-NC-SA-lisenssillä. https://2017-ohjelmointi.github.io/part5/#section-25-yksittainen-merkki-merkkijonosta 
-
 ```
 a
 Neljäs merkki: a
 Eka merkki: K
 ```
+
+Tämä esimerkki on lainattu Helsingin yliopiston Agile Education Research -tutkimusryhmän ohjelmointikurssilta ja se on lisensoitu Creative Commons BY-NC-SA-lisenssillä. https://2017-ohjelmointi.github.io/part5/#section-25-yksittainen-merkki-merkkijonosta 
+
 
 # Edistynyttä sisältöä: säännölliset lausekkeet, regular expressions / regex
 
