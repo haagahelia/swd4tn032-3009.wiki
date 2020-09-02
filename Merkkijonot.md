@@ -136,6 +136,25 @@ public class MerkkijonojenMetodit {
 }
 ```
 
+## Esimerkki metodikutsujen ketjuttamisesta
+
+Monet metodit, kuten `replace`, palauttavat uusia merkkijonoja. Metodin palauttamille merkkijonoille voidaan kutsua uusia metodeja suoraan ns. "ketjuttamalla":
+
+```java
+public class StringReplaceJaKetjuttaminen {
+
+    public static void main(String[] args) {
+        // seuraava replace kutsutaan aina edellisen palauttamalle tulokselle
+        // (ketjuttaminen):
+        String numerot = "1 2 3 4".replace("1", "one").replace("2", "two").replace("3", "three").replace("4", "four");
+
+        System.out.println(numerot);
+    }
+}
+```
+
+Yllä olevassa esimerkissä `numerot`-muuttujaan asetetaan lopulta ketjun päätteeksi palautettu viimeinen merkkijono. 
+
 # Yleiset erikoismerkit merkkijonoissa
 
 Kaikkia erikoismerkkejä ei voida esittää sellaisenaan merkkijonoissa. Esimerkiksi lainausmerkki merkkijonon sisällä sekoittuisi merkkijonon päättävään lainausmerkkiin. Erikoismerkit täytyykin esittää erityisten kontrollimerkkien avulla.
