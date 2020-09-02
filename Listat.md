@@ -7,13 +7,6 @@ Yhdessä listassa voidaan varastoida ainoastaan yhdentyyppisiä arvoja, eikä va
 
 Javassa on useita eri listatyyppejä. Kaikki listat toimivat ulkoisesti samalla tavalla, vaikka niiden sisäiset toteutustavat vaihtelevat merkittävästi. `ArrayList` on sisäisesti toteutettu taulukon avulla, kun taas `LinkedList` on toteutettu linkittämällä listan alkiot toisiinsa "ketjuksi". Sopivin lista kuhunkin tarkoitukseen vaihtelee listan käyttötavasta riippuen, mutta pääsääntöisesti pärjäät hyvin käyttämällä aina `ArrayList`-listoja.
 
-Voit luoda itsellesi merkkijonotyyppisiä listoja seuraavasti:
-
-```java
-ArrayList<String> taulukkoLista = new ArrayList<String>();
-LinkedList<String> linkitettyLista = new LinkedList<String>();
-```
-
 Listat sijaitsevat `java.util`-paketissa, joten ne otetaan käyttöön esim. seuraavilla `import`-käskyillä:
 
 ```java
@@ -21,6 +14,14 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 ```
+
+Voit luoda itsellesi merkkijonolistoja seuraavasti:
+
+```java
+ArrayList<String> taulukkoLista = new ArrayList<String>();
+LinkedList<String> linkitettyLista = new LinkedList<String>();
+```
+
 
 ### Geneeriset tyypit
 
@@ -38,38 +39,9 @@ Java osaa päätellä luotavan listan tyypin muuttujan tyypistä, joten voimme m
 ArrayList<String> merkkijonot = new ArrayList<>();
 ```
 
-### Listojen ja listamuuttujien yhteensopivuus
-
-Kaikki listatyypit ovat yhteensopivia `List`-tyypin kanssa, joten **muuttujan tyypiksi voidaan määritellä yleisesti `List`**:
+## Esimerkki
 
 ```java
-// List<String> -muuttujaan voidaan sijoittaa esim. LinkedList- ja ArrayList-listoja:
-List<String> merkkijonoLista = new ArrayList<>();
-```
-
-Muista, että tarvitset sekä `List`-tyypille että ArrayList-tyypille import-komennot luokan alkuun:
-
-```java
-import java.util.ArrayList;
-import java.util.List;
-```
-
-Jos muuttujan tyypiksi määriteltäisiin tarkasti `ArrayList<String>`, voisimme asettaa muuttujaan **ainoastaan** `ArrayList`-tyyppisen listan. Tällöin emme voisi käyttää esim. `List.of`-luontitapaa valmiin listan luomiseksi:
-
-```java
-// VIRHE: Type mismatch: cannot convert from List<String> to ArrayList<String>
-ArrayList<String> lista = List.of("sana", "toinen"); 
-```
-```java
-// Toimii, koska List<String> on yhteensopiva kaikkien merkkijonolistojen kanssa:
-List<String> lista = List.of("sana", "toinen"); 
-```
-
-## Esimerkki kokonaisuudessaan:
-
-```java
-package viikko3.listat.th;
-
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -163,7 +135,6 @@ System.out.println(sanat.get(1)); // World
 
 Listalta voidaan poistaa joko tietyn indeksin perusteella tai tiettyjä arvoja `remove`-metodin avulla. **Huomaa, että listojen indeksit alkavat aina nollasta!**
 
-
 ```java
 List<String> sanat = new ArrayList<>();
 
@@ -180,7 +151,7 @@ sanat.remove("World");
 System.out.println(sanat); // [!]
 ```
 
-### Contains ja indexOf
+### Listan sisällön tutkiminen
 
 Listoilta voidaan etsiä alkioita kahdella metodilla:
 
@@ -195,21 +166,13 @@ ArrayList<String> nimet = new ArrayList<>();
 nimet.add("Matti");
 nimet.add("Maija");
 
-System.out.println(nimet.contains("Matti"));
-System.out.println(nimet.indexOf("Maija"));
-System.out.println(nimet.indexOf("Maikki"));
-```
-
-Tulostaa:
-
-```
-true
-1
--1
+System.out.println(nimet.contains("Matti")); // true
+System.out.println(nimet.indexOf("Maija")); // 1
+System.out.println(nimet.indexOf("Maikki")); // -1, eli ei löydy!
 ```
 
 
-### Listan arvojen iterointi (indeksillä)
+### Listan arvojen läpikäynti (indeksillä)
 
 * Listan sisältö on usein tarpeellista käydä läpi alusta loppuun
 * Tämä voidaan toteuttaa toistorakenteella, jossa lähdetään liikkeelle nollasta ja edetään viimeiseen indeksiin `sanat.size() – 1`
@@ -236,9 +199,9 @@ public class ListanLapikayntiFor {
 }
 ```
 
-### Listan iterointi (for-each)
+### Listan arvojen läpikäynti (for-each)
 
-Katso: https://stackoverflow.com/a/22114571
+Katso esim: https://stackoverflow.com/a/22114571
 
 For-each –silmukalla on mahdollista käydä kätevästi kaikki tietyn listan arvot läpi ilman, että pidämme itse kirjaa indeksistä ja haemme arvoja `get`-metodilla:
 
@@ -260,6 +223,33 @@ public class ListanLapikayntiForEach {
         }
     }
 }
+```
+
+### Listojen ja listamuuttujien yhteensopivuus
+
+Kaikki listatyypit ovat yhteensopivia `List`-tyypin kanssa, joten **muuttujan tyypiksi voidaan määritellä yleisesti `List`**:
+
+```java
+// List<String> -muuttujaan voidaan sijoittaa esim. LinkedList- ja ArrayList-listoja:
+List<String> merkkijonoLista = new ArrayList<>();
+```
+
+Muista, että tarvitset sekä `List`-tyypille että ArrayList-tyypille import-komennot luokan alkuun:
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+```
+
+Jos muuttujan tyypiksi määriteltäisiin tarkasti `ArrayList<String>`, voisimme asettaa muuttujaan **ainoastaan** `ArrayList`-tyyppisen listan. Tällöin emme voisi käyttää esim. `List.of`-luontitapaa valmiin listan luomiseksi:
+
+```java
+// VIRHE: Type mismatch: cannot convert from List<String> to ArrayList<String>
+ArrayList<String> lista = List.of("sana", "toinen"); 
+```
+```java
+// Toimii, koska List<String> on yhteensopiva kaikkien merkkijonolistojen kanssa:
+List<String> lista = List.of("sana", "toinen"); 
 ```
 
 ### Listan järjestäminen
@@ -292,9 +282,10 @@ public class KaupunkienSorttaus {
 }
 ```
 
-**Merkkijonojen luonnollinen järjestys ei toimi odotetusti eri kokoisia kirjaimia vertaillessa.**
+**Huomaa, että merkkijonojen luonnollinen järjestys ei toimi odotetusti eri kokoisia kirjaimia vertaillessa.**
 
-### Listan kopioiminen
+
+### Extra: Listan kopioiminen
 
 ```java
 List<String> lista = new ArrayList<String>();

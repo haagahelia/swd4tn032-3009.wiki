@@ -169,6 +169,9 @@ Luettavan luvun tyypistä riippuen käytä joko `Integer.parseInt`- tai `Double.
 ```java
 int kokonaisluku = Integer.parseInt("123456");
 double liukuluku = Double.parseDouble("12.3456");
+
+String teksti = "123456";
+int tekstiNumeroksi = Integer.parseInt(teksti);
 ```
 
 # Yksittäiset kirjaimet: char
@@ -179,18 +182,13 @@ Merkkijonolta voidaan pyytää yksittäisiä merkkejä niiden indeksin perusteel
 
 ```java
 char kirjain = 'a';
-System.out.println(kirjain);
+System.out.println(kirjain); // a
 
 String kirja = "Kalavale";
 
 char merkki = kirja.charAt(3);
-System.out.println("Neljäs merkki: " + merkki);
-System.out.println("Eka merkki: " + kirja.charAt(0));
-```
-```
-a
-Neljäs merkki: a
-Eka merkki: K
+System.out.println("Neljäs merkki: " + merkki);  // Neljäs merkki: a
+System.out.println("Eka merkki: " + kirja.charAt(0)); // Eka merkki: K
 ```
 
 Tämä esimerkki on lainattu Helsingin yliopiston Agile Education Research -tutkimusryhmän ohjelmointikurssilta ja se on lisensoitu Creative Commons BY-NC-SA-lisenssillä. https://2017-ohjelmointi.github.io/part5/#section-25-yksittainen-merkki-merkkijonosta 
