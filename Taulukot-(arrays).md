@@ -2,33 +2,59 @@ Taulukot ovat varsin alkeellisia tietorakenteita, joihin voidaan varastoida usei
 
 Taulukoita, kuten listoja ja kaikkia muitakin olioita, käytetään viittaustyyppisillä muuttujilla. Taulukkoa ei siis automaattisesti kopioida, kun sitä käytetään eri paikoista.
 
+
 ## Taulukkomuuttujat
 
-Taulukkoja voidaan sijoittaa muuttujiin, joissa taulukossa tallennettavan tyypin nimen jälkeen esiintyy hakasulut, esim:
+Taulukkoja sisältävien muuttujien tyypiksi kirjoitetaan tallennettavan tyypin nimi ja sen jälkeen hakasulut, esim:
 
 ```java
 int[] numerot;
 String[] sanat;
+double[] liukuluvut;
+
 Yhteystieto[] yhteystiedot;
 Auto[] autot;
 ```
 
-Tässä vaiheessa kurssia pitäydymme Javan valmiissa tietotyypeissä kuten `String` emmekä vielä toteuta omia luokkia, kuten `Yhteystieto`.
+Tässä vaiheessa kurssia pitäydymme Javan valmiissa tietotyypeissä kuten `String` emmekä vielä toteuta omia luokkia, kuten `Yhteystieto` tai `Auto`.
 
 ## Taulukon luominen
 
-Taulukot luodaan new-avainsanalla ja taulukon pituus määritellään hakasuluissa. Hakasulkujen sisään määritellään tällä syntaksilla **taulukon pituus, jota ei voi enää muuttaa taulukon luomisen jälkeen**.
+Taulukot luodaan new-avainsanalla ja taulukon pituus määritellään hakasuluissa. Hakasulkujen sisään määritellään tällä syntaksilla taulukon pituus. 
+
+**Pituutta ei voi enää muuttaa taulukon luomisen jälkeen**.
 
 ```java
-String[] sanat = new String[10];
-int[] numerot = new int[10];
+String[] sanat = new String[10];    // 10 merkkijonoa
+int[] numerot = new int[15];        // 15 kokonaislukua
 ```
 
 ## Taulukon alkioihin viittaaminen
 
 Taulukon alkioihin viitataan taulukon indeksien perusteella hakasulkujen avulla:
-* Ensimmäinen indeksi on 0
-* Viimeinen on taulukon pituus - 1
+
+* ensimmäinen indeksi on 0
+* viimeinen on taulukon pituus - 1
+
+Arvoja voidaan asettaa taulukkoon sijoitusoperaattorilla `=`. Tällöin sijoitusoperaattorin vasemmalle puolelle kirjoitetaan taulukon muuttuja ja haluttu indeksi:
+
+```java
+// arvon "hello" asettaminen indeksiin 3:
+sanat[3] = "hello";
+```
+
+Arvoja voidaan hakea taulukosta muuttujan ja indeksin avulla. Haettu arvo voidaan asettaa muuttujaan, tulostaa tai välittää eteenpäin aivan kuten muutkin samantyyppiset arvot.
+
+```java
+// arvon hakeminen indeksistä 3:
+String teksti = sanat[3];
+
+// arvon hakeminen ja tulostaminen:
+System.out.println(sanat[3]);
+
+// arvon hakeminen, muuttaminen isoksi ja tulostaminen:
+System.out.println(sanat[3].toUpperCase());
+```
 
 Tässä esimerkissä luodaan kolmepaikkainen kokonaislukutaulukko, jonka jälkeen taulukon indekseihin 0 ja 2 asetetaan arvot:
 
@@ -49,11 +75,40 @@ int luku = luvut[2];
 
 Tämä esimerkki on lainattu Helsingin yliopiston Agile Education Research –tutkimusryhmän oppimateriaalista, joka on lisensoitu Creative Commons BY-NC-SA-lisenssillä. https://2017-ohjelmointi.github.io/part6/ 
 
+
+## Taulukon tyjät arvot
+
+Koska taulukon pituus ei voi muuttua, on taulukossa heti luonnin jälkeen tarvittava määrä arvoja. Oletusarvo numerotaulukoilla on `0` ja oliotaulukoilla (esim. merkkijonotaulukot), oletusarvo on tyhjä viittaus eli `null`.
+
+```java
+// taulukko täytetään oletusarvoilla, eli nollilla:
+int[] luvut = new int[3];
+// [0, 0, 0]
+
+// viittaustyyppisten taulukoiden oletusarvo on `null`:
+String[] sanat = new String[4];
+// [null, null, null. null]
+```
+
 ## Taulukon luominen valmiilla arvoilla
 
 Jos taulukkoon asetettavat alkuarvot ovat jo valmiiksi tiedossa, taulukko voidaan alustaa myös aaltosulkeiden avulla tietyille arvoille.
 
-Tällöin taulukon pituutta ei ilmoiteta hakasuluissa, vaan pituus määräytyy alkuarvojen määrän mukaan, esim: `int[] arvot = new int[] { 2, 7, 5, 6 };`. Java osaa myös päätellä tässä tapauksessa taulukon tyypin, joten voimme kirjoittaa lyhyesti `int[] arvot = { 2, 7, 5, 6 };`.
+Tällöin taulukon pituutta ei ilmoiteta hakasuluissa, vaan pituus määräytyy alkuarvojen määrän mukaan, esim: 
+
+```java
+int[] arvot = new int[] { 2, 7, 5, 6 };
+// [2, 7, 5, 6]
+```
+
+Java osaa myös päätellä tässä tapauksessa taulukon tyypin, joten voimme kirjoittaa saman ilman `new int[]` -osaa:
+
+```java
+int[] arvot = { 2, 7, 5, 6 };
+// [2, 7, 5, 6]
+```
+
+Taulukoiden alustaminen valmiiksi tiedossa olevilla merkkijonoilla toimii samalla tavalla:
 
 ```java
 // alustaminen valmiilla arvoilla:
@@ -69,20 +124,27 @@ String[] merkkijonot1 = new String[] { "Ferrari", "McLaren", "Sauber" };
 String[] merkkijonot2 = { "Ferrari", "McLaren", "Sauber" };
 
 // alustaminen yksi alkio kerrallaan:
-int[] numerot3 = new int[4];
-luvut1[0] = 2;
-luvut1[1] = 7;
-luvut1[2] = 5;
-luvut1[3] = 6;
+int[] numerot3 = new int[4]; // [0, 0, 0, 0]
+luvut1[0] = 2;               // [2, 0, 0, 0]
+luvut1[1] = 7;               // [2, 7, 0, 0]
+luvut1[2] = 5;               // [2, 7, 5, 0]
+luvut1[3] = 6;               // [2, 7, 5, 6]
 ```
 
 ## Taulukon koko ja sen arvojen läpikäynti
 
-Taulukon koon saa selville taulukkoon liittyvän muuttujan `length` avulla. `length`-muuttujaan pääsee käsiksi kirjoittamalla taulukon muuttujan nimen, pisteen sekä length-muuttujan nimen, eli esimerkiksi `taulukko.length`. 
+Taulukon koon saa selville taulukkoon liittyvän muuttujan `length` avulla. `length`-muuttujaan pääsee käsiksi kirjoittamalla taulukon muuttujan nimen, pisteen sekä length-muuttujan nimen, eli esimerkiksi:
+
+```java
+int[] luvut = new int[3];
+
+int pituus = luvut.length;
+``` 
 
 **Huomaa**, että kyseessä ei ole metodikutsu kuten listoilla, eli `taulukko.length()` ei toimi.
 
-Taulukon alkioiden läpikäynti voidaan toteuttaa esim. while- tai for-toistolauseen avulla.
+Taulukon alkioiden läpikäynti voidaan toteuttaa esim. while- tai for-toistolauseen avulla:
+
 ```java
 int[] luvut = new int[4];
 luvut[0] = 42;
@@ -115,6 +177,7 @@ String teksti = "sana sanat sanoja";
 String[] sanat = teksti.split(" ");
 
 System.out.println(sanat.length);
+
 System.out.println(sanat[0]);
 System.out.println(sanat[1]);
 System.out.println(sanat[2]);
@@ -125,6 +188,15 @@ System.out.println(sanat[2]);
 ## For each –toistokäsky ja listojen sekä taulukoiden läpikäynti
 
 Taulukon kaikki alkiot voidaan käydä läpi for each -toistokäskyllä kuten listojen alkiot. https://www.google.com/search?q=for+each+loop+java+array
+
+
+```java
+int[] luvut = {2, 4, 8, 16, 32, 64};
+
+for (int luku : luvut) {
+    System.out.println(luku);
+}
+```
 
 
 ## Vertailu: taulukoiden ja listojen eroja
@@ -138,7 +210,14 @@ taulukko[0] = "taulukkoon";
 
 System.out.println(taulukko[0]);
 
-System.out.println(taulukko.length); // 10
+System.out.println(taulukko.length); // __10__
+```
+
+Taulukon pituus on siis 10, vaikka olemme yllä lisänneet taulukkoon vain yhden arvon. Muut taulukon indeksit ovat vielä tyhjiä, mutta ne ovat olemassa.
+
+Vastaavasti listoilla:
+
+```java
 // Luodaan tyhjä merkkijonolista:
 List<String> lista = new ArrayList<>();
 
@@ -147,16 +226,19 @@ lista.add("listalle");
 
 System.out.println(lista.get(0));
 
-System.out.println(lista.size()); // 1
+System.out.println(lista.size()); // __1__
 ```
+
+Listan pituus kasvaa dynaamisesti, joten yllä olevan listan pituus on yksi.
+
 
 Taulukot                                            | Listat
 ----------------------------------------------------|--------------------------
 Taulukon pituus määrätään sitä luotaessa            | Listan pituus kasvaa alkioita lisättäessä
 Taulukon alkioita käsitellään hakasulkujen avulla   | Listan alkioita käsitellään metodien avulla
 Taulukon pituus on aina kiinteä                     | Lista luodaan tyhjänä ja se kasvaa rajattomasti
-Taulukko voidaan täyttää missä vain järjestyksessä  | Listaa ei voida alkaa täyttää muualta kuin ensimmäisestä arvosta
-Taulukkoon ei voida lisätä arvoja väleihin          | Listalle voi lisätä arvoja väleihin
+Taulukko voidaan täyttää missä vain järjestyksessä  | Listan täyttäminen alkaa aina indeksistä 0
+Taulukkoon ei voida lisätä arvoja väleihin          | Listalle voidaan lisätä arvoja väleihin
 
 ## Taulukon järjestäminen
 Taulukon kaikki alkiot voidaan järjestää kasvavaan järjestykseen seuraavasti:
@@ -174,20 +256,24 @@ Collections.sort(numeroLista);
 ## Taulukon tulostaminen
 
 Mitä tapahtuu kun taulukko tulostetaan?
+
 ```java
 String[] kirjaimet = new String[] { "j", "a", "v", "a" };
 
 Arrays.sort(kirjaimet);
 
-System.out.println(kirjaimet); // Tulostaa hämmentävän merkkijonon: [Ljava.lang.String;@106d69c
+// tulostaa hämmentävän merkkijonon: 
+System.out.println(kirjaimet); // [Ljava.lang.String;@106d69c
 ```
 
 **Taulukoilla ei ole oletuksena selkeää merkkijonoesitystä.**
 
 `Arrays`-apuluokasta löytyy kuitenkin staattinen metodi `Arrays.toString(taulukko)` merkkijonoesityksen muodostamiseksi. `toString` muodostaa merkkijonon, jonka voimme ottaa talteen muuttujaan tai antaa suoraan esim. `println`-metodille:
+
 ```java
 import java.util.Arrays; // alkuun tämä
 ```
+
 ```java
 String[] kirjaimet = new String[] { "j", "a", "v", "a" };
 
@@ -230,7 +316,7 @@ public class ViittaustyyppisetMuuttujat {
 }
 ```
 
-## Main-metodin args-taulukko
+## Syventävää tietoa: main-metodin args-taulukko
 
 Main-metodin otsikossa esiintyvä `String[] args` on merkkijonotaulukko, joka sisältää ohjelmalle annetut komentoriviparametrit. Eclipsessä suoritettaessa ne ovat tyhjät, mutta komentorivisovelluksissa tarvitsemme tätä taulukkoa.
 
@@ -247,11 +333,12 @@ public class ArgsTaulukonTulostaminen {
 }
 ```
 
-## Syventävää tietoa: Taulukon kopioiminen
+## Syventävää tietoa: taulukon kopioiminen
 
-Taulukkoa ei ole mahdollista lyhentää tai pidentää, mutta siitä voidaan luoda eri pituinen kopio.
-* Jos kopio on alkuperäistä taulukkoa lyhyempi, jää arvoja pois. 
-* Jos kopio on alkuperäistä pidempi, täytetään loppuosa oletusarvoilla (`null`, 0 jne).
+Taulukkoa ei ole mahdollista lyhentää tai pidentää, mutta siitä voidaan luoda eri pituinen kopio:
+
+* jos kopio on alkuperäistä taulukkoa lyhyempi, jää arvoja pois
+* jos kopio on alkuperäistä pidempi, täytetään loppuosa oletusarvoilla (`null`, `0` jne).
 
 Monet operaatiot, kuten taulukon järjestäminen, muuttavat alkuperäistä taulukkoa pysyvästi. Usein alkuperäinen data halutaan pitää muuttumattomana, jolloin operaatioita tehdään taulukon kopiolle.
 
@@ -264,7 +351,6 @@ String[] alkuosa = Arrays.copyOf(kirjaimet, 2); // [j, a]
 ```
 
 ## Yhteenveto: Arrays-apuluokka
-
 
 
 Ote hyödyllisistä apumetodeista taulukoiden käyttöön:
