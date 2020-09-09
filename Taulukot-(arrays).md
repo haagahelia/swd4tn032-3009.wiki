@@ -87,7 +87,7 @@ int[] luvut = new int[3];
 
 // viittaustyyppisten taulukoiden oletusarvo on `null`:
 String[] sanat = new String[4];
-// [null, null, null. null]
+// [null, null, null, null]
 ```
 
 ## Taulukon luominen valmiilla arvoilla
