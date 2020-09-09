@@ -185,6 +185,35 @@ System.out.println(sanat[2]);
 
 [Katso Java Visualizerissa!](https://goo.gl/MQ4HW8)
 
+Pilkkominen voi olla hyödyllistä esimerkiksi koneellisesti luettavaksi tarkoitettujen esitysmuotojen, kuten päivämäärien tai CSV-tiedostojen, lukemisessa:
+
+```java
+import java.util.Arrays;
+
+public class MerkkijononPilkkominen {
+
+    // Huom! Käytä oikeassa projektissa ajan käsittelyyn Javan valmista 
+    // logiikkaa java.time-paketista!
+    public static void main(String[] args) {
+        String ajanhetki = "2020-9-19T7:9:18";
+
+        String[] osat = ajanhetki.split("T");
+
+        System.out.println(osat[0]); // "2020-9-19"
+        System.out.println(osat[1]); // "7:9:18"
+
+        String paivamaara = osat[0];
+        String[] pvmOsat = paivamaara.split("-");
+
+        String kellonaika = osat[1];
+        String[] kelloOsat = kellonaika.split(":");
+
+        System.out.println(Arrays.toString(pvmOsat)); // ["2020", "9", "19"]
+        System.out.println(Arrays.toString(kelloOsat)); // ["7", "9", "18"]
+    }
+}
+```
+
 ## For each –toistokäsky ja listojen sekä taulukoiden läpikäynti
 
 Taulukon kaikki alkiot voidaan käydä läpi for each -toistokäskyllä kuten listojen alkiot. https://www.google.com/search?q=for+each+loop+java+array
