@@ -1,30 +1,6 @@
-Tämä dokumentti on tiivistelmä Helsingin yliopiston Agile Education Research -tutkimusryhmän [MOOC-ohjelmointikurssin materiaalista](https://materiaalit.github.io/ohjelmointi-18/part2/). Tiivistelmä sisältää runsaasti suoria lainauksia. Lisenssi: Creative Commons BY-NC-SA.
+Tämä dokumentti on tiivistelmä Helsingin yliopiston [Agile Education Research](https://www.helsinki.fi/en/researchgroups/data-driven-education) -tutkimusryhmän [MOOC-ohjelmointikurssin materiaalista](https://materiaalit.github.io/ohjelmointi-18/part2/). Tiivistelmä koostuu suorista lainauksista ja sitä on täydennetty Haaga-Helian ohjelmointikurssin sisällöllä. Lisenssi: [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fi).
 
 --- 
-
-# Metodit
-
-## Main-metodi
-
-Olemme kurssilla tähän asti määritellyt lukuisia kertoja main-metodin:
-
-```java
-public static void main(String[] args) {
-    
-}
-```
-
-Metodin otsikko koostuu seuraavista avainsanoista:
-
-* `public` – julkinen metodi, jota voidaan kutsua mistä vain
-* `static` – staattinen eli luokkametodi, joka ei kuulu millekään yksittäiselle oliolle
-* `void` – metodi ei palauta mitään arvoa
-* `main` – metodin nimi, main-nimisellä metodilla on erityinen rooli ohjelman käynnistyksessä
-* `String[] args` – yksi parametrimuuttuja: merkkijonotaulukko, jonka nimi on args
-
-Metodin otsikon jälkeen kirjoitetaan aina aaltosulut `{   }`, joiden sisään kirjoitetaan metodin runko.
-
-Muistiinpanojen seuraavat osat käsittelevät näiden merkitystä sekä sitä, mitä muita mahdollisia arvoja voimme käyttää näiden lisäksi.
 
 
 ## Mikä on metodi?
@@ -46,8 +22,7 @@ Olemme tottuneet näkemään metodikutsun yhteydessä aina pisteen, esim. `lukij
 
 Metodikutsun lopussa on aina sulut. Metodista riippuen sulkujen sisälle laitetaan arvoja tai sulut jätetään tyhjäksi.
 
-
-## Metodin palauttamat paluuarvot
+## Metodin palauttama data, eli **paluuarvot**
 
 Olemme nähneet kurssin aikana sekä metodeja, jotka eivät palauta lainkaan arvoja että metodeja, jotka tuottavat tuloksenaan jonkin arvon:
 
@@ -62,7 +37,7 @@ System.out.println("Tämä metodi ei palauta arvoa");
 Metodin koodista voidaan siis välittää arvoja takaisin metodia kutsuneelle koodille. Tämä tehdään `return`-avainsanalla, johon palaamme myöhemmin.
 
 
-## Metodille annettavat parametriarvot
+## Metodille annettava data, eli **parametriarvot**
 
 Metodit tarvitsevat usein metodia kutsuvalta koodilta arvoja, joiden perusteella ne suorittavat toimintansa. Esimerkiksi `println` tarvitsee tulostettavan datan ja `parseInt` tarvitsee merkkijonon, jonka se tulkitsee numeroksi. Metodille välitettäviä arvoja kutsutaan **parametriarvoiksi**, ja ne kirjoitetaan metodikutsussa metodin nimen jälkeen tuleviin sulkuihin:
 
@@ -89,9 +64,34 @@ String s = lukija.nextLine();
 
 # Omien metodien määrittely
 
-Javan valmiiden metodien käytön lisäksi ohjelmoija voi kirjoittaa itse metodeja joita sovellus kutsuu. 
+Javan valmiiden metodien käytön lisäksi ohjelmoija voi luonnollisesti myös itse kirjoittaa uusia metodeja. Metodit edesauttavat uudelleenkäytettävän ja ymmärrettävän koodin kirjoittamista ja mahdollistavat monipuolisempien sovellusten toteuttamisen. Ohjelman suorituksen ei enää tarvitse edetä yhdessä koodilohkossa ylhäältä alas, vaan suoritus voi edetä monipuolisemmin useita erilaisia reittejä.
 
 Kuten käytännössä kaikki koodi, myös metodit kirjoitetaan luokan sisään eli luokan määrittelyssä esiteltyjen aaltosulkujen väliin. Metodeja ei voida määritellä sisäkkäin, eli kaikki metodit ovat luokan sisällä samalla tasolla peräkkäin. Metodien järjestyksellä ei ole Javan kannalta merkitystä.
+
+
+## Main-metodi
+
+Olemme kurssilla tähän asti määritellyt lukuisia kertoja main-metodin:
+
+```java
+public static void main(String[] args) {
+    
+}
+```
+
+Metodin otsikko koostuu tässä tapauksessa seuraavista avainsanoista:
+
+* `public` – julkinen metodi, jota voidaan kutsua mistä vain
+* `static` – staattinen eli luokkametodi, joka ei kuulu millekään yksittäiselle oliolle
+* `void` – metodi ei palauta mitään arvoa
+* `main` – metodin nimi, main-nimisellä metodilla on erityinen rooli ohjelman käynnistyksessä
+* `String[] args` – yksi parametrimuuttuja: merkkijonotaulukko, jonka nimi on args
+
+Metodin otsikon jälkeen kirjoitetaan aina aaltosulut `{   }`, joiden sisään kirjoitetaan metodin runko.
+
+Muistiinpanojen seuraavat osat käsittelevät näiden merkitystä sekä sitä, mitä muita mahdollisia arvoja voimme käyttää näiden lisäksi.
+
+Main-metodimme lisäksi voisimme hyvin määritellä luokkaamme kaksi muutakin metodia: `sayHello` ja `sayGoodbye`:
 
 ```java
 public class Esimerkki {
@@ -111,40 +111,8 @@ public class Esimerkki {
 }
 ```
 
-## Ensimmäinen oma metodi
+Kumpikaan näistä metodeista ei saa parametriarvoja eikä palauta parametriarvoja, joten niiden vuorovaikutus main-metodin kanssa on vielä vähäistä.
 
-Seuraavassa esimerkissä otsikoiden tulostaminen "## Otsikko ##"-syntaksilla on siirretty omaan metodiinsa, jotta samaa koodia ei tarvitse toistaa moneen kertaan ja jotta mahdolliset muutokset otsikon tyyliin voidaan tehdä vain yhteen kohtaan ohjelmassa:
-
-```java
-public class KoodinPilkkominenOsiinVoidMetodeilla {
-
-    public static void main(String[] args) {
-        // Määritellään metodi, joka tulostaa tekstin ja laittaa ympärille "##"-merkit
-        tulostaOtsikko("Tammikuun sademäärät");
-        tulostaTilasto(10, 15, 6);
-
-        System.out.println();
-
-        // metodikutussa voi olla ihan eri nimiset muuttujat kuin metodin otsikossa
-        String helmikuunOtsikko = "Helmikuun sademäärät";
-        tulostaOtsikko(helmikuunOtsikko);
-        tulostaTilasto(11, 18, 9);
-    }
-
-    private static void tulostaOtsikko(String otsikko) {
-        // Tässä metodissa ei ole edes pääsyä main-metodin muuttujiin!
-        System.out.println("## " + otsikko + " ##");
-    }
-
-    // Tälle metodille annetaan aina KOLME parametriarvoa
-    private static void tulostaTilasto(int keskiarvo, int suurin, int pienin) {
-        System.out.println("Keskiarvo: " + keskiarvo);
-        System.out.println("Suurin: " + suurin);
-        System.out.println("Pienin: " + pienin);
-    }
-}
-```
-[Tutustu koodin suoritukseen Visualizerissa](https://cscircles.cemc.uwaterloo.ca/java_visualize/#code=public+class+KoodinPilkkominenOsiinVoidMetodeilla+%7B%0A%0A++++public+static+void+main(String%5B%5D+args)+%7B%0A++++++++//+M%C3%A4%C3%A4ritell%C3%A4%C3%A4n+metodi,+joka+tulostaa+tekstin+ja+laittaa+ymp%C3%A4rille+%22%23%23%22-merkit%0A++++++++tulostaOtsikko(%22Tammikuun+sadem%C3%A4%C3%A4r%C3%A4t%22)%3B%0A++++++++tulostaTilasto(10,+15,+6)%3B%0A%0A++++++++System.out.println()%3B%0A%0A++++++++//+metodikutussa+voi+olla+ihan+eri+nimiset+muuttujat+kuin+metodin+otsikossa%0A++++++++String+helmikuunOtsikko+%3D+%22Helmikuun+sadem%C3%A4%C3%A4r%C3%A4t%22%3B%0A++++++++tulostaOtsikko(helmikuunOtsikko)%3B%0A++++++++tulostaTilasto(11,+18,+9)%3B%0A++++%7D%0A%0A++++private+static+void+tulostaOtsikko(String+otsikko)+%7B%0A++++++++//+T%C3%A4ss%C3%A4+metodissa+ei+ole+edes+p%C3%A4%C3%A4sy%C3%A4+main-metodin+muuttujiin!%0A++++++++System.out.println(%22%23%23+%22+%2B+otsikko+%2B+%22+%23%23%22)%3B%0A++++%7D%0A%0A++++//+T%C3%A4lle+metodille+annetaan+aina+KOLME+parametriarvoa%0A++++private+static+void+tulostaTilasto(int+keskiarvo,+int+suurin,+int+pienin)+%7B%0A++++++++System.out.println(%22Keskiarvo%3A+%22+%2B+keskiarvo)%3B%0A++++++++System.out.println(%22Suurin%3A+%22+%2B+suurin)%3B%0A++++++++System.out.println(%22Pienin%3A+%22+%2B+pienin)%3B%0A++++%7D%0A%7D&mode=display&curInstr=0)
 
 ## Metodien rakenne
 
@@ -242,6 +210,9 @@ int luku = Integer.parseInt(lukija.nextLine());
 
 Kun metodia kutsutaan, sen **parametrimuuttujiin** asetetaan annetut arvot. Metodin sisällä annettu **arvo on käytettävissä parametrimuuttujan kautta**.
 
+
+### Esimerkki: AgenttiTervehdys
+
 ```java
 public class AgenttiTervehdys {
 
@@ -258,6 +229,45 @@ public class AgenttiTervehdys {
 }
 ```
 Katso tämä esimerkki Java Visualizerissa: https://goo.gl/cahGq1
+
+### Esimerkki: tilaston tulostaminen
+
+## Ensimmäinen oma metodi
+
+Seuraavassa esimerkissä haluamme tulostaa toistuvasti otsikoita "## Otsikko ##"-syntaksilla. Otsikkojen tulostaminen on siirretty omaan metodiinsa, jotta samaa koodia ei tarvitse toistaa moneen kertaan ja jotta mahdolliset muutokset otsikon tyyliin voidaan tehdä vain yhteen kohtaan ohjelmassa:
+
+```java
+public class KoodinPilkkominenOsiinVoidMetodeilla {
+
+    public static void main(String[] args) {
+        // Määritellään metodi, joka tulostaa tekstin ja laittaa ympärille "##"-merkit
+        tulostaOtsikko("Tammikuun sademäärät");
+        tulostaTilasto(10, 15, 6);
+
+        System.out.println();
+
+        // metodikutussa voi olla ihan eri nimiset muuttujat kuin metodin otsikossa:
+        // vrt. "helmikuunOtsikko" ja "otsikko"
+        String helmikuunOtsikko = "Helmikuun sademäärät";
+        tulostaOtsikko(helmikuunOtsikko);
+        tulostaTilasto(11, 18, 9);
+    }
+
+    private static void tulostaOtsikko(String otsikko) {
+        // Tässä metodissa ei ole edes pääsyä main-metodin muuttujiin!
+        System.out.println("## " + otsikko + " ##");
+    }
+
+    // Tälle metodille annetaan aina KOLME parametriarvoa
+    private static void tulostaTilasto(int keskiarvo, int suurin, int pienin) {
+        System.out.println("Keskiarvo: " + keskiarvo);
+        System.out.println("Suurin: " + suurin);
+        System.out.println("Pienin: " + pienin);
+    }
+}
+```
+[Tutustu koodin suoritukseen Visualizerissa](https://cscircles.cemc.uwaterloo.ca/java_visualize/#code=public+class+KoodinPilkkominenOsiinVoidMetodeilla+%7B%0A%0A++++public+static+void+main(String%5B%5D+args)+%7B%0A++++++++//+M%C3%A4%C3%A4ritell%C3%A4%C3%A4n+metodi,+joka+tulostaa+tekstin+ja+laittaa+ymp%C3%A4rille+%22%23%23%22-merkit%0A++++++++tulostaOtsikko(%22Tammikuun+sadem%C3%A4%C3%A4r%C3%A4t%22)%3B%0A++++++++tulostaTilasto(10,+15,+6)%3B%0A%0A++++++++System.out.println()%3B%0A%0A++++++++//+metodikutussa+voi+olla+ihan+eri+nimiset+muuttujat+kuin+metodin+otsikossa%0A++++++++String+helmikuunOtsikko+%3D+%22Helmikuun+sadem%C3%A4%C3%A4r%C3%A4t%22%3B%0A++++++++tulostaOtsikko(helmikuunOtsikko)%3B%0A++++++++tulostaTilasto(11,+18,+9)%3B%0A++++%7D%0A%0A++++private+static+void+tulostaOtsikko(String+otsikko)+%7B%0A++++++++//+T%C3%A4ss%C3%A4+metodissa+ei+ole+edes+p%C3%A4%C3%A4sy%C3%A4+main-metodin+muuttujiin!%0A++++++++System.out.println(%22%23%23+%22+%2B+otsikko+%2B+%22+%23%23%22)%3B%0A++++%7D%0A%0A++++//+T%C3%A4lle+metodille+annetaan+aina+KOLME+parametriarvoa%0A++++private+static+void+tulostaTilasto(int+keskiarvo,+int+suurin,+int+pienin)+%7B%0A++++++++System.out.println(%22Keskiarvo%3A+%22+%2B+keskiarvo)%3B%0A++++++++System.out.println(%22Suurin%3A+%22+%2B+suurin)%3B%0A++++++++System.out.println(%22Pienin%3A+%22+%2B+pienin)%3B%0A++++%7D%0A%7D&mode=display&curInstr=0)
+
 
 ## Metodin paluuarvot ja return-käsky
 
@@ -299,11 +309,11 @@ public static double keskiarvo(int luku1, int luku2, int luku3) {
 
 **Huomaa että metodin sisäiset muuttujat summa ja ka eivät näy metodin ulkopuolelle. Sama koskee myös parametrimuttujia luku1, luku2 ja luku3.**
 
-Sama metodi voidaan kirjoittaa myös lyhyemmin:
+Tulos voidaan palauttaa myös suoraan ilman sen tallentamista väliaikaiseen muuttujaan. Tämä onkin usein varsin tyypillistä:
 
 ```java
+// sama kuin yllä, mutta ilman väliaikaisia  muuttujia "summa" ja "ka"
 public static double keskiarvo(int luku1, int luku2, int luku3) {
-    // lausekkeen arvo lasketaan ensin ja tulos palautetaan metodista:
     return (luku1 + luku2 + luku3) / 3.0;
 }
 ```
@@ -311,13 +321,19 @@ public static double keskiarvo(int luku1, int luku2, int luku3) {
 ## Muuttujien näkyvyys ja nimeäminen
 
 Metodin parametrimuuttujien nimillä ei ole vaikutusta metodin ulkopuolelle. Metodikutsuissa voidaan käyttää aivan eri nimisiä muuttujia, esim:
-```java
-// metodikutsussa on muuttujat a, b ja c
-double kesk = keskiarvo(a, b, c);
-```
 
 ```java
-// annetut arvot ovat metodin sisällä käytössä nimillä luku1, luku2 ja luku3:
+public static void main(String[] args) {
+    int a = 10;
+    int b = 14;
+    int c = 42;
+
+    // metodikutsussa on muuttujat a, b ja c, metodin parametrimuuttujat ovat luku1, luku2 ja luku3
+    double kesk = keskiarvo(a, b, c);
+
+    // ...
+}
+
 public static double keskiarvo(int luku1, int luku2, int luku3) {
 
     int summa = luku1 + luku2 + luku3;
@@ -331,7 +347,7 @@ public static double keskiarvo(int luku1, int luku2, int luku3) {
 
 Samassa luokassa olevan metodin kutsuminen oli helppoa: kirjoitetaan vain metodin nimi, sulut ja tarvittaessa parametriarvot.
 
-Toisessa luokassa olevaa metodia kutsutaan **joko luokan tai olion kautta** riippuen siitä, onko kyseessä ns. luokka- vai oliometodi:
+Toisessa luokassa olevaa metodia kutsutaan **joko luokan tai olion kautta** riippuen siitä, onko kyseessä ns. staattinen luokkametodi vai oliometodi:
 
 ```java
 String teksti = "Merkkijonot ovat olioita";
@@ -388,7 +404,7 @@ Näkyvyys        | Selitys
 public          | Metodi on käytettävissä kaikkialta
 private         | Metodi on käytettävissä ainoastaan saman luokan sisältä
 protected       | Metodi on käytettävissä saman luokan ja paketin sisältä, sekä aliluokista
-&nbsp;          | (ei määritetty) **Hyvin harvoin käytetty.** Käytettävissä saman luokan ja paketin sisältä. 
+(tyhjä)         | **Hyvin harvoin käytetty.** Käytettävissä saman luokan ja paketin sisältä. 
 
 ```java
 public String julkinen() {
@@ -401,6 +417,10 @@ private String yksityinen() {
 
 protected String suojattu() {
     return "käytettävissä mm. aliluokista";
+}
+
+String oletusnakyvyys() {
+    return "en suosittele tällaista näkyvyyttä";
 }
 ```
 
@@ -429,6 +449,7 @@ public class Esimerkki {
 ```
 
 **Ohjelma.java**
+
 ```java
 public class Ohjelma {
     public static void main(String[] args) {
@@ -474,6 +495,7 @@ public static int pienin(List<Integer> arvot) {
     // collections.sort muuttaa sille annetun listan järjestystä:
     Collections.sort(arvot);
 
+    // palauttaa ensimmäisen, eli pienimmän
     return arvot.get(0);
 }
 ```
@@ -482,4 +504,4 @@ Tutustu interaktiiviseen esimerkkiin arvojen muuttumisesta ja muuttumattomuudest
 
 ---
 
-Tämä dokumentti on tiivistelmä Helsingin yliopiston Agile Education Research -tutkimusryhmän [MOOC-ohjelmointikurssin materiaalista](https://materiaalit.github.io/ohjelmointi-18/part2/). Tiivistelmä sisältää runsaasti suoria lainauksia. Lisenssi: Creative Commons BY-NC-SA.
+Tämä dokumentti on tiivistelmä Helsingin yliopiston [Agile Education Research](https://www.helsinki.fi/en/researchgroups/data-driven-education) -tutkimusryhmän [MOOC-ohjelmointikurssin materiaalista](https://materiaalit.github.io/ohjelmointi-18/part2/). Tiivistelmä koostuu suorista lainauksista ja sitä on täydennetty Haaga-Helian ohjelmointikurssin sisällöllä. Lisenssi: [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fi).
