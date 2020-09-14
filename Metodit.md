@@ -232,8 +232,6 @@ Katso tämä esimerkki Java Visualizerissa: https://goo.gl/cahGq1
 
 ### Esimerkki: tilaston tulostaminen
 
-## Ensimmäinen oma metodi
-
 Seuraavassa esimerkissä haluamme tulostaa toistuvasti otsikoita "## Otsikko ##"-syntaksilla. Otsikkojen tulostaminen on siirretty omaan metodiinsa, jotta samaa koodia ei tarvitse toistaa moneen kertaan ja jotta mahdolliset muutokset otsikon tyyliin voidaan tehdä vain yhteen kohtaan ohjelmassa:
 
 ```java
