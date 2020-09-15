@@ -1,11 +1,22 @@
-* Nykyaikainen Javan standardikirjasto (Java 8+) käsittelee aikaa luotettavasti ja selkeästi
-* Aikaisemmissa versioissa ajan käsittely on ollut sekavaa ja virhealtista
-    * Kuukausien numerointi alkoi joskus nollasta, joskus yhdestä
-    * Aikaluokat eivät ole tukeneet rinnakkaisuutta 
-    * jne...
-* **Merkittävä osa nettilähteistä esittelee vanhentuneita tai "epävirallisia" tapoja ajan käsittelyyn**
+## java.time.*
 
-##  Aikaluokkia
+Nykyaikainen Javan standardikirjasto (Java 8+) käsittelee aikaa johdonmukaisesti ja selkeästi. Aikaisemmissa versioissa ajan käsittely on ollut ajoittain sekavaa ja virhealtista. Kuukausien numerointi on esimerkiksi ajoittain alkanut nollasta, toisinaan yhdestä.
+
+Javan vanhentuneilla luokilla kuukausi 12 tarkoittaa esimerkiksi seuraavan vuoden tammikuuta: 
+
+```diff
+- // vanhentunut tapa:
+- // 💥 2020, 12, 24 tarkoittaa 24. TAMMIKUUTA 2021 💥
+- Date eiOikeastiJoulu = new Date(2020, 12, 24);
+
++ // nykyinen tapa (oikein):
++ LocalDate joulu = LocalDate.of(2020, 12, 24);
+```
+
+Merkittävä osa nettilähteistä esittelee vanhentuneita tai "epävirallisia" tapoja ajan käsittelyyn, joten suosittelen käyttämään lähteitä, joissa hyödynnetään `java.time`-paketista löytyviä aikaluokkia.
+
+
+## `java.time`-paketin aikaluokkia
 
 `java.time.LocalDate`
 
@@ -25,56 +36,95 @@
 
 Lähde: https://docs.oracle.com/javase/8/docs/api/java/time/
 
-### Esimerkki
+Aikaluokkia käytettäessä niiden import-komennot lisätään luokan alkuun:
 
 ```java
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 ```
 
+### Nykyinen päivä ja kellonaika
+
 ```java
-LocalDate today = LocalDate.now();
+LocalDate nykyinenPaivamaara = LocalDate.now();
 
-LocalDateTime now = LocalDateTime.now();
-
-LocalDate date1 = LocalDate.of(2018, 9, 19);
-
-LocalDate date2 = LocalDate.parse("2018-09-19");
+LocalDateTime nykyinenPaivaJaKellonaika = LocalDateTime.now();
 ```
 
-### Vuosi, kuukausi ja päivä
+### Arvojen hakeminen aikaolioilta
+
+`LocalDate` ja `LocalDateTime` ovat **olioita**, jotka pitävät sisällään runsaasti dataa ja logiikkaa. Näiltä olioilta voidaan pyytää erillisiä arvoja **metodikutsujen avulla**:
+
 ```java
-// Luodaan LocalDate-olio, joka pitää sisällään nykyisen päivämäärän:
-LocalDate today = LocalDate.now();
+// 'nyt' on LocalDateTime-tyyppinen olio:
+LocalDateTime nyt = LocalDateTime.now();
 
-// Nyt voimme kysyä LocalDate-oliolta yksittäiset arvot:
-int year = today.getYear();
+// päivämäärään liittyvien osien pyytäminen
+System.out.println(nyt.getYear());
+System.out.println(nyt.getMonthValue());
+System.out.println(nyt.getDayOfMonth());
 
-int month = today.getMonthValue();
-
-int day = today.getDayOfMonth();
+// kellonaikaan liittyvien osien pyytäminen
+System.out.println(nyt.getHour());
+System.out.println(nyt.getMinute());
+System.out.println(nyt.getSecond());
 ```
 
-### Vuosien käsittely
+Yllä hyödynnetyt metodit palauttavat aivan tavallisia kokonaislukuja, jotka voidaan myös sijoittaa muuttujiin esim. seuraavasti:
 
 ```java
-// Nykyinen vuosi
+// 'nyt' on LocalDateTime-tyyppinen olio:
+LocalDateTime nyt = LocalDateTime.now();
+
+int vuosi = nyt.getYear();
+
+int kuukausi = nyt.getMonthValue();
+
+int paiva = nyt.getDayOfMonth();
+```
+
+### Tietyn päivämäärän luominen
+
+`LocalDateTime.now()` loi meille yllä nykyhetkeä vastaavan aikaolion. Metodeilla `of` voimme luoda tietyn ajanhetken käyttäen kokonaislukuja, tai `parse`-metodilla voimme lukea merkkijonomuotoisen päivämäärän päivämääräolioksi:
+
+```java
+LocalDate paivaKokonaisluvuista = LocalDate.of(2021, 12, 24);
+
+LocalDate paivaMerkkijonosta = LocalDate.parse("2021-12-24");
+```
+
+Vastaavat `of`- ja `parse`-metodit löytyvät lukuisille muillekin aikaluokalle.
+
+### Kokonaisluvut vs. oliot
+
+Aikaa voidaan käsitellä sekä kokonaislukuina että olioina. Olioita käytettäessä saamme käyttöömme myös niihin liittyviä operaatioita, kuten vaikka tiedon siitä, onko kyseinen vuosi karkausvuosi:
+
+```java
+// Nykyinen vuosi Year-oliona:
 Year thisYear = Year.now();
+
+// Karkausvuoden selvittäminen olion metodia kutsumalla:
+boolean isLeapYear = thisYear.isLeap();
+
+// Nykyinen vuosi kokonaislukuna:
 int yearNumber = thisYear.getValue();
 
-// Vuosi 2018
-Year anotherYear = Year.of(2018);
-
-// Karkausvuoden selvittäminen
-boolean leapYear = thisYear.isLeap();
+// Vuosi 2030 oliona:
+Year anotherYear = Year.of(2021);
 ```
 
 ### Ajan "laskeminen" ja vertailu
 
+Aikaolioiden avulla voimme laskea uusia ajankohtia `minus` ja `plus` -metodeilla. `LocalDate`-olioilla on esimerkiksi metodit päivien, kuukausien ja vuosien lisäämiseksi ja vähentämiseksi, jotka palauttavat aina uusia aikaolioita:
+
 ```java
 LocalDate nextWeek = LocalDate.now().plusDays(7);
 LocalDate yesterday = LocalDate.now().minusDays(1);
+```
 
+Luokat sisältävät myös useita erilaisia metodeja eri ajankohtien vertailemiseksi:
+
+```java
 if (yesterday.isBefore(nextWeek)) {
     // suoritetaan jos tosi
 }
@@ -85,14 +135,21 @@ if (yesterday.isAfter(nextWeek)) {
 ```
 
 ### Ajanjaksot, Period-luokka
+
+Ajanjaksoja varten on olemassa esimerkiksi luokat `Period` ja `Duration`. Näiden avulla voidaan esimerkiksi selvittää, kuinka pitä jakso kahden eri ajanhetken välillä on:
+
 ```java
 import java.time.Period; // luokan alkuun 
 ```
 
 ```java
+// ajankohta 1:
 LocalDate independence = LocalDate.of(1917, 12, 6);
+
+// ajankohta 2:
 LocalDate today = LocalDate.now();
 
+// ajankohtien välin laskeminen:
 Period period = Period.between(independence, today);
 
 int years = period.getYears();
@@ -102,53 +159,104 @@ int days = period.getDays();
 System.out.println(years + " v, " + months + " kk, " + days + " pv");
 ```
 
+### ChronoUnit
+
+`ChronoUnit` sisältää Javan aikayksiköt, joilla on myös hyödyllisiä metodeja. Esimerkiksi `ChronoUnit.DAYS` auttaa laskemaan montako päivää kahden ajanhetken välillä on, kun taas `ChronoUnit.MINUTES` auttaa laskemaan saman minuutteina:
+
+```java
+LocalDate joulu = LocalDate.of(2021, 24, 12);
+LocalDate tanaan = LocalDate.now();
+
+long paiviaJouluun = ChronoUnit.DAYS.between(joulu, tanaan);
+```
+
 ### Ajan merkkijonomuutokset
+
+Aikaa on usein tarve esittää merkkijonoina käyttäjille. Oletuksena Javan aikaluokat hyödyntävät ISO-standardin mukaisia esityksiä, jotka ovat helposti koneluettavissa, mutta eivät aivan vastaa arjessa usein käytettyjä esitysmuotoja.
+
+Ajankohtia voidaan muotoilla hieman kuten desimaalilukuja, `DateTimeFormatter`-luokan avulla (vrt. DecimalFormat-luokka):
 
 ```java
 import java.time.format.DateTimeFormatter; // luokan alkuun 
 ```
+
+`DateTimeFormatter`-oliolle annetaan käytettävä muoto merkkijonona, jonka jälkeen se muotoilee aikaoliota annettuun muotoon `format`-metodilla:
+
 ```java
+// "d.M.yyyy" on suomalaisille tuttu esitystapa:
 DateTimeFormatter formaatti = DateTimeFormatter.ofPattern("d.M.yyyy");
 
 LocalDate tanaan = LocalDate.now();
 
 // Päivämäärän näyttäminen merkkijonona:
 String pvm = tanaan.format(formaatti);
+```
 
-// Merkkijonon "parsiminen" LocalDate-olioksi:
+`DateTimeFormatter`-luokkaa voidaan käyttää myös määrittelemään luettavan merkkijonon sisältämä muoto, jos parse-metodille joudutaan antamaan muussa kuin ISO-formaatissa olevia ajanhetkiä:
+
+```java
+DateTimeFormatter formaatti = DateTimeFormatter.ofPattern("d.M.yyyy");
+
+// Suomalaisen päivämäärän parsiminen LocalDate-olioksi:
 LocalDate pvm = LocalDate.parse("6.12.1917", formaatti);
 ```
 
 ### Ajan muotoilumääreitä
 
+`DateTimeFormatter` tukee seuraavia merkkejä ajankohtien formaateissa:
+
 Merkit      | Selitys   | Esimerkki
 ------------|-----------|------------
 yyyy        | Vuosi     | 2000
 M           | Kuukausi  | 9
+MM          | Kuukausi* | 09
 d           | Päivä     | 1
 H           | Tunti     | 9
 m           | Minuutti  | 5
 s           | Sekunti   | 45
 
-Samaa merkkiä voidaan toistaa, jolloin esim. päivä (dd), kuukausi (MM), tunti (HH) ja minuutti (mm) saadaan aina kahden numeron pituisena. Tarvittaessa luvun eteen laitetaan tällöin nolla.
+\* Samaa merkkiä voidaan toistaa, jolloin esim. päivä (dd), kuukausi (MM), tunti (HH) ja minuutti (mm) saadaan aina kahden numeron pituisena. Tarvittaessa luvun edessä esitetään tällöin nolla.
 
-## Koodaustehtävä
+## Koodaustehtävä oppitunnille
 
-Kirjoita ohjelma, joka pyytää käyttäjältä päivämäärän muodossa pp.kk.vvvv, ja kertoo kuinka pitkä aika kuluvan päivän ja annetun päivän välillä on.
+Kirjoita ohjelma, joka pyytää käyttäjältä päivämäärän muodossa `pp.kk.vvvv`, ja kertoo kuinka pitkä aika kuluvan päivän ja annetun päivän välillä on.
 
-Tarvitset ainakin nämä:
+Tarvitset todennäköisesti nämä luokat:
+
 * Scanner
 * LocalDate
-* DateTimeFormatter, (d.M.yyyy)
-* Period
+* DateTimeFormatter (d.M.yyyy)
+* Period tai ChronoUnit.DAYS
 
-# Java-ohjelman kääntäminen ja suorittaminen komentoriviltä
+## Java-ohjelman kääntäminen ja suorittaminen komentoriviltä
+
+Muutetaan yllä olevaa ohjelmaa siten, että ohjelman voi käynnistää komentoriviltä, ja että päivämäärän voi antaa suoraan osana käynnistyskomentoa.
+
+### Luokan kääntäminen ja suorittaminen komentoriviltä
+
+```
+ohjelmointi1\src> javac viikko4/aika/DateDiff.java
+
+ohjelmointi1\src> java viikko4.aika.DateDiff 24.12.2021
+
+99 päivää jouluun on
+```
+
+Ohjelma voidaan myös paketoida jar-paketiksi ja ajaa `jar`-vivulla:
+
+```
+> java -jar datediff.jar 24.12.2021
+
+99 päivää jouluun on
+```
+<!--
 
 Oppitunnilla käytettiin aikaisemmin kirjoitettua esimerkkiohjelmaa `viikko3/listat/th/KaupungitVerkosta.java`, joka käännettiin `javac`-komennolla komentorivillä class-tiedostoksi:
 
 ```
 $ javac viikko3/listat/th/KaupungitVerkosta.java
 ```
+
 Edellä käytetty komento kääntää Java-lähdekoodit suoritettavaksi tavukoodiksi `viikko3/listat/th/KaupungitVerkosta.class`-tiedostoon. Tämä tiedosto voidaan suorittaa `java`-komennolla seuraavasti:
 
 ```shell
@@ -158,7 +266,7 @@ $ java viikko3.listat.th.KaupungitVerkosta
 Huomaa, että lähdekoodia käännettäessä annetaan tiedoston polku ja tiedostopääte (.java). Vaikka käännettäessä ja suoritettessa molemmissa esiintyy pakettien ja luokan nimet, on eri komennoissa niillä eri merkitys. Ohjelmaa suoritettaessa kyse ei ole enää tiedoston polusta ja nimestä, vaan Java-paketeista ja Java-luokan nimestä. Tämän vuoksi myöskään `java`-komennolle ei anneta tiedostopäätettä.
 
 Edellä esitetyt komennot tulee antaa Java-pakettien juurihakemistossa, eli esimerkkiprojektissa `src`-hakemistossa.
-
+-->
 ---
 
 Tämän oppimateriaalin on kehittänyt Teemu Havulinna ja se on lisensoitu [Creative Commons BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/) -lisenssillä.
