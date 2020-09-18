@@ -36,6 +36,16 @@ int kuukausi2 = 12;
 int paiva2 = 31;
 ```
 
+Jokainen LocalDate-olio pitääkin sisällään juuri nämä kolme muuttujaa, mutta ne ovat kaikki tallessa yhdessä paikassa. JSON-tietomuodon avulla olio voitaisiin esittää tällaisessa muodossa:
+
+```javascript
+{
+    year: 2020,
+    month: 1,
+    day: 1
+}
+```
+
 Kun tieto on mallinnettu olioina, voimme hyödyntää olioiden operaatioita, eli **metodeja**, erilaisten operaatioiden suorittamiseksi. `LocalDate`-luokan operaatioita ovat toistaiseksi olleet päivämäärien vertailu sekä päivämäärävälin pituuden laskeminen:
 
 ```java
@@ -76,7 +86,7 @@ Teknisten yksityiskohtien piilottamista ja operaatioiden käsitteellistämistä 
 
 ## Luokka ja olio
 
-`LocalDate`-luokka määrittelee kaikille sen olioille yhteiset ominaisuudet ja yhteiset toiminnallisuudet. Voimme kutsua samoja metodeja mille tahansa päivämääräolioille. Jokainen erillinen päivämäärä on kuitenkin toisistaan riippumaton. Päivämääräluokkia on siis yksi ja siitä voidaan luoda rajoittamattoman määrän päivämääräolioita.
+`LocalDate`-luokka määrittelee kaikille sen olioille yhteiset ominaisuudet ja yhteiset toiminnallisuudet. Voimme kutsua samoja metodeja mille tahansa päivämääräolioille. Jokainen erillinen päivämäärä on kuitenkin toisistaan riippumaton, mutta rakenteeltaan samanlainen. Yhdestä luokasta voidaan luoda rajoittamattoman määrän olioita.
 
 Käyttäessämme olioita omassa koodissamme, **käytämme luokan nimeä muuttujan tyyppinä**. **Muuttujiin asetetaan arvoja, jotka ovat olioita**. Meille tuttu tietotyyppi `String` on luokka ja yksittäiset merkkijonot ovat sen olioita. Kaikilla merkkijonoilla on samat metodit, mutta eri sisältöiset merkkijono-oliot palauttavat metodeja kutsuttaessa eri arvoja. Ne ovat siis oliokohtaisia eli **oliometodeja**:
 
@@ -131,8 +141,8 @@ Kaupunki esp = new Kaupunki("Espoo", 289_413);
 Voimme myös toteuttaa luokkiin operaatioita, jotka abstraktoivat suoritettavia operaatioita:
 
 ```java
-Kaupunki hki = new Kaupunki("Helsinki", 653867);
-Kaupunki esp = new Kaupunki("Espoo", 289413);
+Kaupunki hki = new Kaupunki("Helsinki", 653_867);
+Kaupunki esp = new Kaupunki("Espoo", 289_413);
 
 if (hki.onSuurempiKuin(esp)) {
     System.out.println("Vertailu tehtiin olion metodilla!");
@@ -160,13 +170,25 @@ Edellä olemme todenneet tarpeen tallentaa jokaiselle Kaupunki-oliolle oma nimi 
 Olioiden pysyvät muuttujat määritellään luokan runkoon metodien ulkopuolelle:
 
 ```java
-// OmaLuokka.java
-public class OmaLuokka {
+// Kaupunki.java
+public class Kaupunki {
 
-    String teksti = "Tämä muuttuja säilyy myös metodikutsujen välissä!";
-    int numero = 0;
+    String nimi = "";
+    int vakiluku = 0;
 
 }
+```
+
+Nyt näitä oliokohtaisia muuttujia voitaisiin käyttää koodissa esimerkiksi seuraavasti:
+
+```java
+Kaupunki hki = new Kaupunki();
+hki.nimi = "Helsinki";
+hki.vakiluku = 653_867;
+
+Kaupunki esp = new Kaupunki();
+esp.nimi = "Espoo";
+esp.vakiluku = 289_413;
 ```
 
 Haluamme pääsääntöisesti sulkea muuttujat luokan sisään siten, että niitä voidaan käyttää ainoastaan luokan omilla metodeilla. Tätä varten oliomuuttujille määritellään käytännössä aina näkyvyys `private`:
@@ -175,6 +197,7 @@ Haluamme pääsääntöisesti sulkea muuttujat luokan sisään siten, että niit
 // Kaupunki.java
 public class Kaupunki {
 
+    // muuttujia käytetään jatkossa vain metodien kautta:
     private String nimi;
     private int vakiluku;
 
@@ -197,7 +220,7 @@ Olioita luodaan `new`-avainsanalla. Joissain tapauksissa olemme luoneet olioita 
 Avainsanan jälkeen kirjoitetaan olion luokan nimi ja sulut. Sulkujen sisään kirjoitamme parametriarvot kuten metodikutsujen kanssa:
 
 ```java
-Kaupunki uusiOlio = new Kaupunki("Helsinki", 653867);
+Kaupunki uusiOlio = new Kaupunki("Helsinki", 653_867);
 ```
 
 Edellä oleva luontikäsky käsitellään Java-luokassa **konstruktorin** avulla. Konstruktori on ikään kuin metodi, jota kutsutaan automaattisesti olioita luotaessa. Konstruktorin nimi on sama kuin luokan nimi, eli tässä tapauksessa `Kaupunki`. Sen näkyvyys on tyypillisesti `public`. Luotu olio voidaan ottaa talteen muuttujaan esimerkin mukaisesti sijoitusoperaattorilla.
@@ -221,15 +244,30 @@ public class Kaupunki {
 
 ### Arvojen asettaminen oliomuuttujiin
 
-Oliot voivat käyttää omia muuttujiaan erityisen `this`-viittauksen kautta. Käytettäessä olion omaa `nimi`-muuttujaa, kirjoitamme `this.nimi`. Parametrina annettu paikallinen ja tilapäinen arvo `nimi` voidaan siis asettaa pysyvään talteen olion oliomuuttujaan sijoittamalla se näin: 
+Oliot voivat käyttää omia muuttujiaan erityisen `this`-viittauksen kautta. Käytettäessä olion omaa `nimi`-muuttujaa, kirjoitamme `this.nimi`. Muuttujaan voitaisiin siis olion omassa konstruktorissa tai metodissa asettaa arvo seuraavasti:
 
 ```java
-this.nimi = nimi;
+this.nimi = "Helsinki";
 ```
+
+Annettu nimi ei kuitenkaan ole "kovakoodattu" luokan sisään, vaan haluamme luoda minkä tahansa nimisiä kaupunkeja. Tämän vuoksi nimi annetaan luontikäskyn mukana parametrina:
+
+```java
+public Kaupunki(String nimi, int vakiluku) {
+    // annettu nimi ja vakiluku halutaan talteen olion omiin muuttujiin!
+}
+```
+
+Parametrina annettu paikallinen ja väliaikainen arvo `nimi` voidaan asettaa pysyvään talteen olion oliomuuttujaan sijoittamalla se näin: 
+
+```java
+this.nimi = nimi; // vasemmalla oliomuuttuja, oikealla paikallinen muuttuja
+```
+
+Kokonaisuutena olion muuttujat ja niiden alustaminen voisivat tapahtua seuraavasti:
 
 ```java
 // Kaupunki.java
-
 public class Kaupunki {
 
     private String nimi;
@@ -240,19 +278,23 @@ public class Kaupunki {
         // nimi on paikallinen muuttuja, this.nimi on oliomuuttuja
         this.nimi = nimi;
         this.vakiluku = vakiluku;
-
-        // tämä ei tee mitään, koska paikallisen muuttujan arvo asetetaan samaan paikalliseen muuttujaan!
-        nimi = nimi;
     }
 }
 ```
 
-**`this` viittaa aina siihen olioon, jonka metodia tai konstruktoria ollaan suorittamassa.**
+**`this` viittaa konstruktorin ja metodien sisällä aina siihen olioon, jonka operaatiota ollaan suorittamassa.**
 
-Jos parametrimuuttuja ja oliomuuttuja ovat erinimiset, voidaan `this` jättää kirjoittamatta. Näin usein tehdäänkin, eikä koodissa toisteta välttämättä `this`-viittausta, mikäli sekaannuksen vaaraa ei ole. On kuitenkin oikean lopputuloksen kannalta turvallisempaa käyttää `this`-viittausta aina kuin olla käyttämättä sitä.
+```java
+System.out.println("Minun nimeni on " + this.nimi + "!");
+```
 
-* `this`-viittauksen kautta voidaan lukea arvoja oliomuuttujista tai asettaa niihin uusia arvoja
-* `this`-viittauksen käyttäminen ei ole aina välttämätöntä, mutta käytämme sitä systemaattisesti selkeyden vuoksi.
+Jos koodissa ei ole riskiä eri muuttujien sekoittumisesta, voidaan `this` jättää kirjoittamatta:
+
+```java
+System.out.println("Minun nimeni on " + nimi + "!");
+```
+
+On kuitenkin oikean lopputuloksen kannalta turvallisempaa käyttää `this`-viittausta aina kuin olla käyttämättä sitä. `this`-viittauksen käyttäminen ei siis ole aina välttämätöntä, mutta käytämme sitä tällä kurssilla systemaattisesti selkeyden vuoksi.
 
 
 **Keskeisiä seikkoja olioiden alustamisesta:**
@@ -276,6 +318,16 @@ Jos haluaisimme esimerkiksi toteuttaa yllä esitellyn `onSuurempiKuin`-metodin, 
 ```java
 public boolean onSuurempiKuin(Kaupunki toinen) {
     return this.vakiluku > toinen.vakiluku;
+}
+```
+Tätä metodia kutsuttaisiin olion kautta, eli esim. näin:
+
+```java
+Kaupunki hki = new Kaupunki("Helsinki", 653_867);
+Kaupunki esp = new Kaupunki("Espoo", 289_413);
+
+if (hki.onSuurempiKuin(esp)) {
+    System.out.println("Eka kaupunki on suurempi");
 }
 ```
 
@@ -332,7 +384,7 @@ public String toString() {
 Nyt esim. println-metodi tulostaa `Kaupunki`-olioista `toString`-metodimme mukaisia merkkijonoja:
 
 ```java
-Kaupunki hki = new Kaupunki("Helsinki", 653867);
+Kaupunki hki = new Kaupunki("Helsinki", 653_867);
 
 // toString-metodia voidaan kutsua itse:
 String merkkijono = hki.toString();
@@ -353,8 +405,8 @@ Olisikin luokan tarkoituksen näkökulmasta ristiriitaista, että `Kaupunki`-luo
 public class KaupunkiOhjelma {
 
     public static void main(String[] args) {
-        Kaupunki hki = new Kaupunki("Helsinki", 653867);
-        Kaupunki esp = new Kaupunki("Espoo", 289413);
+        Kaupunki hki = new Kaupunki("Helsinki", 653_867);
+        Kaupunki esp = new Kaupunki("Espoo", 289_413);
 
         if (hki.onSuurempiKuin(esp)) {
             System.out.println("Eka kaupunki on suurempi");
