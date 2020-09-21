@@ -40,9 +40,9 @@ Jokainen LocalDate-olio pitääkin sisällään juuri nämä kolme muuttujaa, mu
 
 ```javascript
 {
-    year: 2020,
-    month: 1,
-    day: 1
+    "year": 2020,
+    "month": 1,
+    "day": 1
 }
 ```
 
@@ -185,11 +185,44 @@ Nyt näitä oliokohtaisia muuttujia voitaisiin käyttää koodissa esimerkiksi s
 Kaupunki hki = new Kaupunki();
 hki.nimi = "Helsinki";
 hki.vakiluku = 653_867;
+hki.pintaAla = 214.25;
+
+System.out.println(hki.nimi);
+System.out.println(hki.vakiluku);
 
 Kaupunki esp = new Kaupunki();
 esp.nimi = "Espoo";
 esp.vakiluku = 289_413;
+esp.pintaAla = 312.32;
+
+System.out.println(esp.nimi);
+System.out.println(esp.vakiluku);
 ```
+
+### Oliometodit
+
+Luokalle voidaan nyt määritellä esimerkiksi oliokohtainen metodi, eli oliometodi, joka laskee väkiluvun ja pinta-alan perusteella kaupungin väestöntiheyden. Oliot voivat käyttää omia muuttujiaan erityisen `this`-viittauksen kautta:
+
+```java
+public class Kaupunki {
+
+    String nimi;
+    int vakiluku;
+    double pintaAla;
+
+    public double laskeVaestontiheys() {
+        return this.vakiluku / this.pintaAla;
+    }
+}
+```
+
+Tätä metodia voidaan käyttää nyt kaikkien `Kaupunki`-olioden kautta:
+
+```java
+System.out.println(esp.laskeVaestontiheys());
+```
+
+### Private-oliomuuttujat
 
 Haluamme pääsääntöisesti sulkea muuttujat luokan sisään siten, että niitä voidaan käyttää ainoastaan luokan omilla metodeilla. Tätä varten oliomuuttujille määritellään käytännössä aina näkyvyys `private`:
 
@@ -237,6 +270,7 @@ public class Kaupunki {
 
     // konstruktori
     public Kaupunki(String nimi, int vakiluku) {
+        // TODO: tämä konstruktori ei vielä aseta arvoja talteen!
     }
 }
 ```
