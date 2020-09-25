@@ -257,14 +257,14 @@ Collections.sort(nesteet, String::compareToIgnoreCase);
 System.out.println(nesteet); // oikea aakkosjärjestys: [bensa, ketsuppi, Limu, maito, Vesi]
 ```
 
-Yllä `Collections.sort`-metodille annetaan toisena parametrina `String::compareToIgnoreCase`, joka on ns. **metodiviittaus**. Metodiviittauksessa esiintyy ensin luokan nimi, sitten kaksi kaksoispistettä `::` ja lopuksi metodin nimi. Huomaa, että metodia **ei suoriteta** omassa koodissa, vaan se annetaan parametrina. **Siksi metodin nimen jälkeen ei kirjoiteta sulkuja** `()`.
+Yllä `Collections.sort`-metodille annetaan toisena parametrina `String::compareToIgnoreCase`, joka on ns. **metodiviittaus**. Metodiviittauksessa esiintyy ensin luokan nimi, sitten kaksi kaksoispistettä `::` ja lopuksi metodin nimi. Huomaa, että `compareToIgnoreCase`-metodia **ei suoriteta**, vaan metodi välitetään parametrina `Collections.sort`-metodille. **Siksi `compareToIgnoreCase`-metodin nimen jälkeen ei kirjoiteta sulkuja** `()`.
 
-Metodiviittauksen avulla `sort` käyttää vertailemiseen antamaamme metodia oletuksena olevaa `compareTo`-metodia. Lue lisää osoitteesta: https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html
+`sort` käyttää sisäisesti antamaamme metodiviittausta ja kutsuu sitä vertaillessaan listalla olevia merkkijonoja. Lue lisää osoitteesta: https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html
 
 
 ## Listan järjesteleminen omilla luokilla (edistynyttä sisältöä 🌶️)
 
-Vaikka oma `Contact`-luokkamme ei ollut sellaisenaan yhteensopiva `Collections.sort`-metodin kanssa, voimme ohittaa tämän ongelman antamalla listan lisäksi vertailuoperaation.
+Vaikka oma `Contact`-luokkamme ei ollut sellaisenaan yhteensopiva `Collections.sort`-metodin kanssa, voimme ohittaa tämän ongelman antamalla listan lisäksi vertailuoperaation, kuten teimme yllä `compareToIgnoreCase`-tapauksessa.
 
 Tutustu Javan `Comparator.comparing`-metodiin, jonka avulla voit määritellä vertailijan kutsumaan mitä tahansa oman luokkasi metodia olioiden järjestämiseksi: https://www.baeldung.com/java-8-comparator-comparing. Tällä kurssilla sinun kannattaa lukea artikkelista kohta [3.1. Key Selector Variant](https://www.baeldung.com/java-8-comparator-comparing#1-key-selector-variant) ja sitä aikaisemmat, mutta ei välttämättä tätä kohtaa pidemmälle.
 
@@ -281,7 +281,7 @@ System.out.println(nesteet); // kasvava pituusjärjestys: [Limu, Vesi, bensa, ma
 
 ### Contact-olioiden järjesteleminen nimen mukaan (edistynyttä sisältöä 🌶️)
 
-Toteuta nyt kurssin esimerkkiprojektiin `Contact`-olioiden järjestäminen aakkosjärjestykseen nimen mukaan siten, että `Comparator.comparing`-metodi saa parametrinaan metodiviittauksen `Contact`-luokan `getName`-metodiin. Älä turhaan huolehdi nimien kirjainkoosta, niiden huomioiminen tekee tehtävästä astetta haastavamman.
+Toteuta nyt kurssin esimerkkiprojektiin `Contact`-olioiden järjestäminen aakkosjärjestykseen nimen mukaan siten, että `Comparator.comparing`-metodi saa parametrinaan metodiviittauksen `Contact`-luokan `getName`-metodiin. Älä turhaan huolehdi nimien kirjainkoosta, niiden huomioiminen tekee tehtävästä vielä astetta haastavamman.
 
 
 ## Esimerkki kokonaisuudessaan
@@ -302,9 +302,9 @@ public class OlioidenJarjestaminen {
         System.out.println(nimet); // tulostaa [Kaisa Mäkäräinen, Krista Pärmäkoski, Marja-Liisa Kirvesniemi]
 
         List<Tuote> tuotteet = Arrays.asList(new Tuote("Maito"), new Tuote("Leipä"), new Tuote("Piimä"));
+
         // Collections.sort ei toimi Tuote-olioiden kanssa, koska Tuote ei ole yhteensopiva Comparable-tyypin kanssa!
         // Collections.sort(tuotteet); // => KÄÄNNÖSVIRHE
-
 
         // Merkkijonot puolestaan ovat yhteensopivia "Comparable"-tyypin kanssa ja niillä on compareTo-metodi:
         int tulos = "Marja-Liisa".compareTo("Kaisa Mäkäräinen");
